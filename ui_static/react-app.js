@@ -1332,7 +1332,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React13 = require_react(), Internals = {
+        var React15 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1350,7 +1350,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React13.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React15.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -2885,7 +2885,7 @@
           "number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React13.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React15.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -7860,7 +7860,7 @@
         function releaseAsyncTransition() {
           ReactSharedInternals.asyncTransitions--;
         }
-        function startTransition(fiber, queue, pendingState, finishedState, callback) {
+        function startTransition2(fiber, queue, pendingState, finishedState, callback) {
           var previousPriority = ReactDOMSharedInternals.p;
           ReactDOMSharedInternals.p = 0 !== previousPriority && previousPriority < ContinuousEventPriority ? previousPriority : ContinuousEventPriority;
           var prevTransition = ReactSharedInternals.T, currentTransition = {};
@@ -7913,7 +7913,7 @@
             );
           var queue = ensureFormComponentIsStateful(formFiber).queue;
           startHostActionTimer(formFiber);
-          startTransition(
+          startTransition2(
             formFiber,
             queue,
             pendingState,
@@ -7974,7 +7974,7 @@
         }
         function mountTransition() {
           var stateHook = mountStateImpl(false);
-          stateHook = startTransition.bind(
+          stateHook = startTransition2.bind(
             null,
             currentlyRenderingFiber,
             stateHook.queue,
@@ -18517,14 +18517,14 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React13 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React15 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity");
         /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
         var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel");
         /* @__PURE__ */ Symbol.for("react.view_transition");
-        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React13.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React15.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -21312,7 +21312,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React13.version;
+          var isomorphicReactPackageVersion = React15.version;
           if ("19.2.4" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.4\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -21453,13 +21453,63 @@
   });
 
   // frontend/src/api.js
-  async function fetchJson(url, options = {}) {
-    const response = await fetch(url, options);
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.message || "Request failed.");
+  function getApiBaseUrl() {
+    if (typeof window === "undefined") return "";
+    const configured = window.__API_BASE_URL || "";
+    const normalizedConfigured = String(configured).trim().replace(/\/+$/, "");
+    if (normalizedConfigured) return normalizedConfigured;
+    const { protocol, hostname, port } = window.location;
+    const isLocalHost = hostname === "127.0.0.1" || hostname === "localhost";
+    if (isLocalHost && port && port !== "5001") {
+      return `${protocol}//${hostname}:5001`;
     }
-    return data;
+    if (window.location.protocol === "file:") {
+      return "http://127.0.0.1:5001";
+    }
+    return "";
+  }
+  function buildUrl(path) {
+    const raw = String(path || "");
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const normalizedPath = raw.startsWith("/") ? raw : `/${raw}`;
+    const base = getApiBaseUrl();
+    return base ? `${base}${normalizedPath}` : normalizedPath;
+  }
+  async function fetchJson(url, options = {}) {
+    const target = buildUrl(url);
+    const { timeoutMs = null, ...fetchOptions } = options;
+    const useTimeout = Number.isFinite(Number(timeoutMs)) && Number(timeoutMs) > 0;
+    const controller = useTimeout && typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? window.setTimeout(() => controller.abort(), Number(timeoutMs)) : null;
+    let response;
+    try {
+      response = await fetch(target, {
+        ...fetchOptions,
+        ...controller ? { signal: controller.signal } : {}
+      });
+    } catch (error) {
+      if (error?.name === "AbortError") {
+        throw new Error("Request timed out.");
+      }
+      throw error;
+    } finally {
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    }
+    const contentType = response.headers.get("content-type") || "";
+    const isJson = contentType.toLowerCase().includes("application/json");
+    const payload = isJson ? await response.json() : await response.text();
+    if (!response.ok) {
+      const message = isJson && payload && payload.message || typeof payload === "string" && payload.slice(0, 160) || `Request failed (${response.status})`;
+      throw new Error(message);
+    }
+    if (!isJson) {
+      throw new Error(
+        "Backend response is not JSON. Configure window.__API_BASE_URL to your Flask backend URL."
+      );
+    }
+    return payload;
   }
   var init_api = __esm({
     "frontend/src/api.js"() {
@@ -21680,18 +21730,18 @@
         function isValidElement(object) {
           return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
         }
-        var React13 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React13.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+        var React15 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React15.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
           return null;
         };
-        React13 = {
+        React15 = {
           react_stack_bottom_frame: function(callStackForError) {
             return callStackForError();
           }
         };
         var specialPropKeyWarningShown;
         var didWarnAboutElementRef = {};
-        var unknownOwnerDebugStack = React13.react_stack_bottom_frame.bind(
-          React13,
+        var unknownOwnerDebugStack = React15.react_stack_bottom_frame.bind(
+          React15,
           UnknownOwner
         )();
         var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -21735,22 +21785,236 @@
     }
   });
 
-  // frontend/src/shared/ActionCard.jsx
-  function ActionCard({ title, subtitle, text, onClick }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "action-card", type: "button", onClick, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "action-card-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "eyebrow", children: title }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "action-card-arrow", children: "Open" })
+  // frontend/src/views/LandingView.jsx
+  function LandingView({
+    backendState,
+    trainingStatus,
+    theme,
+    notice,
+    onDismissNotice,
+    onToggleTheme,
+    onRefresh,
+    onEnterWorkspace
+  }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-shell landing-clean", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { className: "landing-topbar landing-clean-topbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-brand", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "brand-mark", children: "QV" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "Quantum Vision Studio" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { children: "Hybrid QML Platform" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-topbar-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "ghost-btn", type: "button", onClick: onToggleTheme, children: theme === "dark" ? "Light Mode" : "Dark Mode" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `status-pill ${backendState === "ready" ? "good" : "warn"}`, children: backendState === "ready" ? "Backend Online" : "Preview Mode" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `status-pill ${trainingStatus.training ? "warn" : "good"}`, children: trainingStatus.training ? "Training Running" : "System Idle" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "ghost-btn", type: "button", onClick: onRefresh, children: "Refresh" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "primary-btn", type: "button", onClick: () => onEnterWorkspace("overview"), children: "Open Dashboard" })
+        ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: subtitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text })
+      notice ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: `notice ${notice.tone}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: notice.text }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: onDismissNotice, children: "Dismiss" })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "landing-hero landing-clean-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-copy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "Quantum Machine Learning" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: "Build visual intelligence with quantum-native thinking." }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "landing-lead", children: "A cleaner landing experience focused on QML vision innovation, designed like a modern product story." }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-action-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "primary-btn", type: "button", onClick: () => onEnterWorkspace("overview"), children: "Enter Dashboard" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "secondary-btn", type: "button", onClick: () => onEnterWorkspace("workflow"), children: "View Pipeline" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "quantum-stage clean-stage", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "quantum-grid" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "quantum-ring quantum-ring-one" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "quantum-ring quantum-ring-two" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "quantum-core-dot" }),
+          ORBIT_PARTICLES.map((particle) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "orbit-particle", style: particle.style }, particle.key))
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { className: "landing-pillar-grid", children: PILLARS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "feature-panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "QML Pillar" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: item.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: item.text })
+      ] }, item.title)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "landing-story-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "Platform Flow" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "From signal encoding to operational inference" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "landing-flow-list", children: FLOW.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "landing-flow-item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: String(index + 1).padStart(2, "0") }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: item.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: item.text })
+            ] })
+          ] }, item.title)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "Why This Product" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "QML built for real execution" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "landing-note-list", children: NOTES.map((note) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: note }, note)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel-card landing-cta-panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "eyebrow", children: "Next Step" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "Move into the dashboard and run the pipeline." }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "primary-btn", type: "button", onClick: () => onEnterWorkspace("overview"), children: "Launch Workspace" })
+      ] })
     ] });
   }
-  var import_react, import_jsx_runtime;
-  var init_ActionCard = __esm({
-    "frontend/src/shared/ActionCard.jsx"() {
+  var import_react, import_jsx_runtime, PILLARS, FLOW, NOTES, ORBIT_PARTICLES;
+  var init_LandingView = __esm({
+    "frontend/src/views/LandingView.jsx"() {
       import_react = __toESM(require_react());
       import_jsx_runtime = __toESM(require_jsx_runtime());
+      PILLARS = [
+        {
+          title: "Quantum Kernels",
+          text: "Use quantum feature maps to project visual patterns into richer decision spaces."
+        },
+        {
+          title: "Hybrid Training",
+          text: "Combine proven ML workflows with quantum-ready models in one practical pipeline."
+        },
+        {
+          title: "Fast Iteration",
+          text: "Move from research idea to deployable experiment with a cleaner operating flow."
+        }
+      ];
+      FLOW = [
+        {
+          title: "Encode",
+          text: "Convert visual inputs into compact representations designed for classical and quantum learners."
+        },
+        {
+          title: "Optimize",
+          text: "Train and tune hybrid models with repeatable experiments and clear operational controls."
+        },
+        {
+          title: "Deploy",
+          text: "Run inference, review outputs, and present results in a production-friendly dashboard."
+        }
+      ];
+      NOTES = [
+        "Quantum machine learning is used here as an acceleration layer for difficult visual classification decisions.",
+        "The platform is built for real-world workflows, not only theory demos.",
+        "The dashboard is the execution surface, while this landing page is the product story."
+      ];
+      ORBIT_PARTICLES = Array.from({ length: 14 }, (_, index) => ({
+        key: `particle-${index}`,
+        style: {
+          "--particle-angle": `${index * 25.714}deg`,
+          "--particle-delay": `${index * -0.45}s`
+        }
+      }));
+    }
+  });
+
+  // frontend/src/shared/ArchitectureFlow.jsx
+  function familyTone(family) {
+    if (family === "classical") return "classical";
+    if (family === "quantum") return "quantum";
+    return "neutral";
+  }
+  function ArchitectureFlow({
+    recommendation,
+    supportedClasses,
+    variant = "full"
+  }) {
+    const classes = (supportedClasses || []).slice(0, 3);
+    const modeLabel = recommendation.mode === "classifier_only" ? "ROI-only upload path" : "Full-scene detection path";
+    const detectorLabel = recommendation.detector_backend ? `${String(recommendation.detector_backend).toUpperCase()} detector` : "Detector optional";
+    const family = familyTone(recommendation.classifier_family);
+    const selectedModel = recommendation.classifier_name || "Awaiting classifier";
+    const selectedFamily = recommendation.classifier_family || "Benchmark pending";
+    const ocrLabel = recommendation.ocr_backend || "OCR ensemble";
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `architecture-flow ${variant}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "architecture-overview-band", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-overview-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Input Channel" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Product image or ROI crop enters the pipeline" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: modeLabel })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-overview-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Detection Layer" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: detectorLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: recommendation.mode === "classifier_only" ? "This stage is bypassed when cropped regions are uploaded directly." : "Objects are localized first so only the useful visual regions move into classification and OCR." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-overview-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Feature Space" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "ROI embeddings prepared for model comparison" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: classes.length ? `Classes in focus: ${classes.join(", ")}.` : "Compressed ROI features are prepared for the benchmark stack." })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "architecture-core-diagram", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "architecture-core-column", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 01" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Image intake and preprocessing" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Input images are normalized and routed either into the detector or directly into ROI analysis." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 02" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Object localization and ROI extraction" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Detected regions become the working units for downstream classification and text reading." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 03" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Feature encoding and classifier selection" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Classical and quantum-ready models are evaluated on the same ROI representation for fair comparison." })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "architecture-decision-core", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "architecture-decision-glow" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: `architecture-node architecture-node-highlight ${family}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Selected Classifier Path" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: selectedModel }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: selectedFamily })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "architecture-branch-grid", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: `architecture-branch-card classical ${family === "classical" ? "active" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Classical Models" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "SVM, Logistic Regression, MLP, Random Forest" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Fast and production-oriented baselines on the engineered ROI feature space." })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: `architecture-branch-card quantum ${family === "quantum" ? "active" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Quantum Models" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "QSVM and VQC benchmark lane" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Quantum kernels and variational circuits tested under the same evaluation workflow." })
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "architecture-core-column", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 04" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "OCR extraction and text validation" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { children: [
+              ocrLabel,
+              " reads packaging text from the detected regions and prepares structured label evidence."
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 05" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Benchmarking and runtime measurement" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "Accuracy, macro F1, and training cost are logged so the selected stack is evidence-driven." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "architecture-node architecture-node-wide", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "architecture-node-label", children: "Stage 06" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "Annotated result and decision output" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: "The final board combines detections, labels, OCR text, and model comparison for demo and review." })
+          ] })
+        ] })
+      ] })
+    ] });
+  }
+  var import_react2, import_jsx_runtime2;
+  var init_ArchitectureFlow = __esm({
+    "frontend/src/shared/ArchitectureFlow.jsx"() {
+      import_react2 = __toESM(require_react());
+      import_jsx_runtime2 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -21769,32 +22033,32 @@
     const safeItems = Array.isArray(items) ? items.slice(0, limit) : [];
     const maxValue = Math.max(...safeItems.map((item) => Number(item.value || 0)), 1);
     const lead = safeItems[0];
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "panel-card chart-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "chart-header", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "eyebrow", children: subtitle || "Benchmark Chart" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: title })
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel-card chart-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "eyebrow", children: subtitle || "Benchmark Chart" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: title })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "chart-count", children: `${safeItems.length} item(s)` })
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "chart-count", children: `${safeItems.length} item(s)` })
       ] }),
-      lead ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `chart-feature ${familyClass(lead.family)}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "chart-feature-label", children: "Top Performer" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: lead.label })
+      lead ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `chart-feature ${familyClass(lead.family)}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "chart-feature-label", children: "Top Performer" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: lead.label })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "chart-feature-value", children: `${Number(lead.value || 0).toFixed(2)}${suffix}` })
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "chart-feature-value", children: `${Number(lead.value || 0).toFixed(2)}${suffix}` })
       ] }) : null,
-      safeItems.length ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "chart-list", children: safeItems.map((item, index) => {
+      safeItems.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-list", children: safeItems.map((item, index) => {
         const value = Number(item.value || 0);
-        return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "chart-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "chart-meta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "chart-title-block", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `chart-rank ${familyClass(item.family)}`, children: String(index + 1).padStart(2, "0") }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: item.label })
+        return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-meta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-title-block", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `chart-rank ${familyClass(item.family)}`, children: String(index + 1).padStart(2, "0") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: item.label })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: `${value.toFixed(2)}${suffix}` })
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: `${value.toFixed(2)}${suffix}` })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "chart-track", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-track", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             "div",
             {
               className: `chart-fill ${familyClass(item.family)}`,
@@ -21802,14 +22066,66 @@
             }
           ) })
         ] }, `${item.label}-${item.artifact_path || item.family || ""}`);
-      }) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "empty-text", children: emptyText || "No chart data available yet." })
+      }) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "empty-text", children: emptyText || "No chart data available yet." })
     ] });
   }
-  var import_react2, import_jsx_runtime2;
+  var import_react3, import_jsx_runtime3;
   var init_BarChartCard = __esm({
     "frontend/src/shared/BarChartCard.jsx"() {
-      import_react2 = __toESM(require_react());
-      import_jsx_runtime2 = __toESM(require_jsx_runtime());
+      import_react3 = __toESM(require_react());
+      import_jsx_runtime3 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // frontend/src/shared/ProgressRing.jsx
+  function toneClass(tone) {
+    if (tone === "classical") return "classical";
+    if (tone === "quantum") return "quantum";
+    return "neutral";
+  }
+  function ProgressRing({
+    label,
+    value,
+    max = 100,
+    suffix = "%",
+    tone = "neutral",
+    detail
+  }) {
+    const safeValue = Number.isFinite(Number(value)) ? Number(value) : 0;
+    const safeMax = Math.max(Number(max) || 100, 1);
+    const normalized = Math.max(0, Math.min(safeValue / safeMax, 1));
+    const radius = 48;
+    const circumference = 2 * Math.PI * radius;
+    const dashOffset = circumference * (1 - normalized);
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("article", { className: `progress-ring-card ${toneClass(tone)}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "progress-ring-visual", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { className: "progress-ring-svg", viewBox: "0 0 120 120", role: "img", "aria-label": label, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { className: "progress-ring-track", cx: "60", cy: "60", r: radius }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "circle",
+            {
+              className: "progress-ring-fill",
+              cx: "60",
+              cy: "60",
+              r: radius,
+              strokeDasharray: circumference,
+              strokeDashoffset: dashOffset
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "progress-ring-center", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: `${safeValue.toFixed(suffix === "%" ? 1 : 0)}${suffix}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: label })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: detail })
+    ] });
+  }
+  var import_react4, import_jsx_runtime4;
+  var init_ProgressRing = __esm({
+    "frontend/src/shared/ProgressRing.jsx"() {
+      import_react4 = __toESM(require_react());
+      import_jsx_runtime4 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -21841,17 +22157,17 @@
     function scaleY(value) {
       return height - padding.bottom - Number(value || 0) / maxY * innerHeight;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel-card chart-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-header", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "eyebrow", children: subtitle || "Benchmark Scatter" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: title })
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "panel-card chart-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "chart-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "eyebrow", children: subtitle || "Benchmark Scatter" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: title })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "chart-count", children: `${safeItems.length} model(s)` })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "chart-count", children: `${safeItems.length} model(s)` })
       ] }),
-      safeItems.length ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "scatter-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { className: "scatter-chart", viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": title, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      safeItems.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "scatter-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { className: "scatter-chart", viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": title, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "line",
             {
               x1: padding.left,
@@ -21861,7 +22177,7 @@
               className: "scatter-axis"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "line",
             {
               x1: padding.left,
@@ -21873,8 +22189,8 @@
           ),
           [0.25, 0.5, 0.75, 1].map((ratio) => {
             const y = padding.top + (1 - ratio) * innerHeight;
-            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("g", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("g", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "line",
                 {
                   x1: padding.left,
@@ -21884,13 +22200,13 @@
                   className: "scatter-grid"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("text", { x: padding.left - 10, y: y + 4, className: "scatter-tick", textAnchor: "end", children: (maxY * ratio).toFixed(0) })
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("text", { x: padding.left - 10, y: y + 4, className: "scatter-tick", textAnchor: "end", children: (maxY * ratio).toFixed(0) })
             ] }, `grid-${ratio}`);
           }),
           [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
             const x = padding.left + ratio * innerWidth;
-            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("g", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("g", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "line",
                 {
                   x1: x,
@@ -21900,10 +22216,10 @@
                   className: "scatter-grid vertical"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("text", { x, y: height - padding.bottom + 22, className: "scatter-tick", textAnchor: "middle", children: (maxX * ratio).toFixed(ratio === 0 || maxX >= 100 ? 0 : 1) })
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("text", { x, y: height - padding.bottom + 22, className: "scatter-tick", textAnchor: "middle", children: (maxX * ratio).toFixed(ratio === 0 || maxX >= 100 ? 0 : 1) })
             ] }, `xtick-${ratio}`);
           }),
-          safeItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("g", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          safeItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("g", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "circle",
             {
               cx: scaleX(item.x),
@@ -21913,10 +22229,10 @@
               fillOpacity: "0.88",
               stroke: "#ffffff",
               strokeWidth: "2",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("title", { children: `${item.label}: ${Number(item.y).toFixed(2)}% accuracy, ${Number(item.x).toFixed(2)} s` })
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("title", { children: `${item.label}: ${Number(item.y).toFixed(2)}% accuracy, ${Number(item.x).toFixed(2)} s` })
             }
           ) }, `${item.label}-${item.x}-${item.y}`)),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "text",
             {
               x: (padding.left + width - padding.right) / 2,
@@ -21926,7 +22242,7 @@
               children: xLabel
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "text",
             {
               x: "16",
@@ -21938,128 +22254,170 @@
             }
           )
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-legend", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "legend-item", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "legend-dot classical" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "chart-legend", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "legend-item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "legend-dot classical" }),
             "Classical"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "legend-item", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "legend-dot quantum" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "legend-item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "legend-dot quantum" }),
             "Quantum / Hybrid"
           ] })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "empty-text", children: emptyText || "No scatter data available yet." })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "empty-text", children: emptyText || "No scatter data available yet." })
     ] });
   }
-  var import_react3, import_jsx_runtime3;
+  var import_react5, import_jsx_runtime5;
   var init_ScatterPlotCard = __esm({
     "frontend/src/shared/ScatterPlotCard.jsx"() {
-      import_react3 = __toESM(require_react());
-      import_jsx_runtime3 = __toESM(require_jsx_runtime());
+      import_react5 = __toESM(require_react());
+      import_jsx_runtime5 = __toESM(require_jsx_runtime());
     }
   });
 
   // frontend/src/views/OverviewView.jsx
   function formatPercent(value) {
-    return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(2)}%` : "N/A";
+    return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(1)}%` : "N/A";
+  }
+  function percentValue(value) {
+    return Number.isFinite(Number(value)) ? Number(value) * 100 : 0;
   }
   function bestByFamily(rows, family) {
     return (rows || []).find((item) => item.model_family === family) || null;
   }
-  function OverviewView({ dashboard, recommendation, benchmark, projectBrief, onJump }) {
+  function OverviewView({
+    dashboard,
+    recommendation,
+    benchmark,
+    projectBrief,
+    flowSteps,
+    onJump
+  }) {
     const classifiers = benchmark.classifiers || [];
     const detector = benchmark.detectors?.[0] || null;
     const bestClassical = bestByFamily(classifiers, "classical");
     const bestQuantum = bestByFamily(classifiers, "quantum");
-    const executiveSummary = projectBrief?.executive_summary?.points || [];
-    const problemStatement = projectBrief?.problem_statement?.points || [];
-    const quantumValue = projectBrief?.quantum_value?.points || [];
-    const quantumLimits = projectBrief?.quantum_limits?.points || [];
-    const overviewScatterItems = classifiers.map((item) => ({
+    const dependencyStatus = dashboard.dependency_status || [];
+    const availableDependencies = dependencyStatus.filter((item) => item.available).length;
+    const benchmarkNotes = (benchmark.notes || []).slice(0, 3);
+    const executiveSummary = (projectBrief?.executive_summary?.points || []).slice(0, 3);
+    const decisionGuidance = (projectBrief?.decision_guidance?.points || []).slice(0, 3);
+    const supportedClasses = dashboard.supported_classes || [];
+    const scatterItems = classifiers.map((item) => ({
       label: item.name,
       x: item.train_time_seconds,
       y: Number(item.accuracy || 0) * 100,
       family: item.model_family
     }));
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "page-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "hero-panel overview-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-main", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Research Dashboard" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Hybrid quantum vs classical benchmarking for object detection and OCR pipelines" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "This workspace is designed as a research control room for QML object-detection experiments. It combines training, benchmarking, and inference into one presentation-ready interface so you can explain both the technical pipeline and the research findings clearly." }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "primary-btn", type: "button", onClick: () => onJump("benchmarks"), children: "Review Benchmarks" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "secondary-btn", type: "button", onClick: () => onJump("inference"), children: "Open Demo Output" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-note-grid", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-note-card", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Production Recommendation" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: recommendation.classifier_name })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-note-card", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Research Best Quantum Entry" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: bestQuantum?.name || "Not available yet" })
-            ] })
+    const commandStats = [
+      {
+        label: "Recommended Classifier",
+        value: recommendation.classifier_name || "Pending benchmark",
+        detail: recommendation.classifier_family || "No winning family yet"
+      },
+      {
+        label: "Best Classical",
+        value: bestClassical ? formatPercent(bestClassical.accuracy) : "N/A",
+        detail: bestClassical?.name || "No classical model ranked"
+      },
+      {
+        label: "Best Quantum",
+        value: bestQuantum ? formatPercent(bestQuantum.accuracy) : "N/A",
+        detail: bestQuantum?.name || "No quantum model ranked"
+      },
+      {
+        label: "Detector Score",
+        value: detector ? formatPercent(detector.accuracy) : "Pending",
+        detail: detector?.name || "Detector benchmark unavailable"
+      }
+    ];
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "page-grid overview-page", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "command-hero panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "command-hero-copy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: "Command Center" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Hybrid QML dashboard for object detection and OCR operations." }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Track model quality, runtime cost, and system readiness from one clean operations view." }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "hero-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "primary-btn", type: "button", onClick: () => onJump("benchmarks"), children: "Open Benchmarks" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "secondary-btn", type: "button", onClick: () => onJump("training"), children: "Manage Training" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "secondary-btn", type: "button", onClick: () => onJump("inference"), children: "Run Inference" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hero-side metric-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "metric-card accent", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Benchmark Winner" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: recommendation.classifier_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: `${recommendation.classifier_family || "unknown"} family` })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "command-hero-side", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "command-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Inference Mode" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: recommendation.mode === "classifier_only" ? "ROI-only pipeline" : "End-to-end pipeline" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: recommendation.ready ? "Inference is unlocked for demo use." : "More artifacts are required before a full demo." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "metric-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Best Classical Accuracy" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: bestClassical ? formatPercent(bestClassical.accuracy) : "N/A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: bestClassical?.name || "No model yet" })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "command-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Benchmark Updated" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: benchmark.generated_at ? new Date(benchmark.generated_at).toLocaleString() : "Not generated yet" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: benchmark.has_report ? "Charts and rankings are loaded into the dashboard." : "Generate the benchmark pack to activate rankings." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "metric-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Best Quantum Accuracy" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: bestQuantum ? formatPercent(bestQuantum.accuracy) : "N/A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: bestQuantum?.name || "No model yet" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "metric-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Detector mAP50-95" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: detector ? formatPercent(detector.accuracy) : "N/A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: detector?.name || "Detector pending" })
-          ] })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "command-chip-row", children: supportedClasses.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "chip", children: item }, item)) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "overview-kpi-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Total Saved ROI Models" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: dashboard.available_models?.length || 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Reusable trained artifacts available for comparison and inference." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Benchmark Coverage" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: classifiers.length }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Classifier entries currently included in the benchmark report." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Detector Artifacts" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: dashboard.inventory?.detector_weights?.length || 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Saved detector weights available for full-scene object localization." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Inference Mode" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: recommendation.mode || "unavailable" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: recommendation.ready ? "Inference is enabled." : "Training or artifacts are still required." })
-        ] })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "dashboard-architecture-grid architecture-showcase", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "panel-card architecture-panel architecture-panel-full", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: "Pipeline Architecture" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Hybrid object detection, classification, and OCR stack" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArchitectureFlow, { recommendation, supportedClasses })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "command-stat-grid", children: commandStats.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "command-stat-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: item.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: item.value }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: item.detail })
+      ] }, item.label)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "command-ring-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          ProgressRing,
+          {
+            label: "Classical Lead",
+            value: percentValue(bestClassical?.accuracy),
+            tone: "classical",
+            detail: bestClassical?.name || "Awaiting classical benchmark leader"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          ProgressRing,
+          {
+            label: "Quantum Lead",
+            value: percentValue(bestQuantum?.accuracy),
+            tone: "quantum",
+            detail: bestQuantum?.name || "Awaiting quantum benchmark leader"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          ProgressRing,
+          {
+            label: "Detector Readiness",
+            value: detector ? percentValue(detector.accuracy) : 0,
+            tone: detector ? "neutral" : "classical",
+            detail: detector?.name || "Detector score not available yet"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          ProgressRing,
+          {
+            label: "Dependency Health",
+            value: dependencyStatus.length ? availableDependencies / dependencyStatus.length * 100 : 0,
+            tone: availableDependencies === dependencyStatus.length && dependencyStatus.length ? "quantum" : "neutral",
+            detail: `${availableDependencies} of ${dependencyStatus.length || 0} dependencies available`
+          }
+        )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card-grid three", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "signal-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           BarChartCard,
           {
-            title: "Top Accuracy Snapshot",
-            subtitle: "Best benchmark performers",
+            title: "Classifier Accuracy",
+            subtitle: "Top benchmark performers",
             items: benchmark?.charts?.classifier_accuracy_pct || [],
             suffix: "%",
             limit: 6,
             emptyText: "No classifier benchmark data yet."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           BarChartCard,
           {
             title: "Family Average Accuracy",
@@ -22070,107 +22428,77 @@
             emptyText: "Family comparison appears after benchmarking."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           BarChartCard,
           {
-            title: "Detector Quality",
-            subtitle: "Detection benchmark",
-            items: benchmark?.charts?.detector_map_pct || [],
-            suffix: "%",
-            limit: 4,
-            emptyText: "Detector chart appears after detector training."
+            title: "Training Time",
+            subtitle: "Model runtime cost",
+            items: benchmark?.charts?.classifier_train_time_s || [],
+            suffix: " s",
+            limit: 6,
+            emptyText: "Training-time telemetry appears after model runs."
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "dashboard-grid-two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           ScatterPlotCard,
           {
             title: "Accuracy vs Training Time",
-            subtitle: "Research tradeoff view",
-            items: overviewScatterItems,
+            subtitle: "Tradeoff map",
+            items: scatterItems,
             emptyText: "Train ROI models to populate the comparison scatter."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel-card insight-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Executive Research Notes" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "How to explain the project in one minute" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "briefing-list", children: executiveSummary.map((point) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: point }, point)) })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card-grid three", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-          ActionCard,
-          {
-            title: "Step 1",
-            subtitle: "Train the experiment suite",
-            text: "Build detector and ROI classifier artifacts, or reuse the saved models already in the workspace.",
-            onClick: () => onJump("training")
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-          ActionCard,
-          {
-            title: "Step 2",
-            subtitle: "Read the benchmark board",
-            text: "Compare classical, hybrid quantum, and variational approaches with graphs, rankings, and research notes.",
-            onClick: () => onJump("benchmarks")
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-          ActionCard,
-          {
-            title: "Step 3",
-            subtitle: "Run the live demo",
-            text: "Upload an image, render the final output, and review extracted text with per-model comparison tables.",
-            onClick: () => onJump("inference")
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel-card briefing-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Problem Context" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Why this research matters" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "briefing-list", children: problemStatement.map((point) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: point }, point)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel-card briefing-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Quantum Opportunity" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Where hybrid QML can add value" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "briefing-list", children: quantumValue.map((point) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: point }, point)) })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel-card briefing-card muted-surface", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Current Limits" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "What still constrains quantum use today" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "briefing-list", children: quantumLimits.map((point) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: point }, point)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "panel-card recommendation-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "eyebrow", children: "Current Recommendation" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: recommendation.classifier_name }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "The current recommended stack is selected from measured benchmark results, not from assumptions. That makes the recommendation useful for both production decisions and research reporting." }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "detail-list", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Classifier Family" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: recommendation.classifier_family || "unknown" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Inference Status" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: recommendation.ready ? "Ready" : "Pending" })
-            ] })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "panel-card roadmap-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: "Decision Notes" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Key observations and next actions" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "roadmap-list", children: [
+            benchmarkNotes.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "roadmap-item", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "Benchmark Note" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: item })
+            ] }, item)),
+            decisionGuidance.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "roadmap-item", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "Decision Guidance" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: item })
+            ] }, item))
           ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "dashboard-grid-two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: "Executive Framing" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "How to present the current system state" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "briefing-list", children: executiveSummary.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: item }, item)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "section-frame-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: "Workflow Sequence" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Operating path through the platform" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "ghost-btn", type: "button", onClick: () => onJump("workflow"), children: "Open Workflow" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "story-step-list compact", children: flowSteps.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "story-step", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: String(index + 1).padStart(2, "0") }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: step.title.replace(/^\d+\.\s*/, "") }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: step.text })
+            ] })
+          ] }, step.title)) })
         ] })
       ] })
     ] });
   }
-  var import_react4, import_jsx_runtime4;
+  var import_react6, import_jsx_runtime6;
   var init_OverviewView = __esm({
     "frontend/src/views/OverviewView.jsx"() {
-      import_react4 = __toESM(require_react());
-      init_ActionCard();
+      import_react6 = __toESM(require_react());
+      init_ArchitectureFlow();
       init_BarChartCard();
+      init_ProgressRing();
       init_ScatterPlotCard();
-      import_jsx_runtime4 = __toESM(require_jsx_runtime());
+      import_jsx_runtime6 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -22179,49 +22507,71 @@
     const step = flowSteps[activeStep] || flowSteps[0];
     const total = flowSteps.length || 1;
     const progressPct = (activeStep + 1) / total * 100;
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "page-grid workflow-layout", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "workflow-list panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "panel-title-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "eyebrow", children: "Workflow Navigator" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: "Operating sequence" })
+    const safeIndex = Math.min(Math.max(activeStep, 0), INPUT_HINTS.length - 1);
+    const stepTitle = step?.title.replace(/^\d+\.\s*/, "") || "Pipeline Step";
+    const activeDetail = STEP_DETAIL_HINTS[safeIndex];
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "page-grid workflow-layout", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "workflow-list panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-title-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Workflow Navigator" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Execution sequence" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "chip", children: `${activeStep + 1}/${total}` })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "chip", children: `${activeStep + 1}/${total}` })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "workflow-progress", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "workflow-progress-bar", style: { width: `${progressPct}%` } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "workflow-step-list", children: flowSteps.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "workflow-progress", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "workflow-progress-bar", style: { width: `${progressPct}%` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "workflow-step-list", children: flowSteps.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
           "button",
           {
             type: "button",
             className: `workflow-step ${activeStep === index ? "active" : ""}`,
             onClick: () => setActiveStep(index),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "workflow-index", children: String(index + 1).padStart(2, "0") }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: item.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: item.text })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "workflow-index", children: String(index + 1).padStart(2, "0") }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: item.title.replace(/^\d+\.\s*/, "") }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: item.text })
               ] })
             ]
           },
           item.title
         )) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "workflow-focus panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "eyebrow", children: "Current Step" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: step?.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: step?.text }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "workflow-note-grid", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "workflow-note", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Current Stage" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: `${activeStep + 1} of ${total}` })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "workflow-note", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Best Practice" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: activeStep < 2 ? "prepare inputs carefully" : "validate with benchmarks" })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "workflow-focus panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Step Detail" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: stepTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "workflow-focus-lead", children: "This panel explains only the currently selected step and what happens inside it." }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-step-spotlight", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "workflow-spotlight-index", children: String(activeStep + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "What happens here" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: activeDetail.focus })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "workflow-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "workflow-detail-grid", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-detail-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Input" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: INPUT_HINTS[safeIndex] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-detail-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Process" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: step?.text })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-detail-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Output" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: OUTPUT_HINTS[safeIndex] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-detail-card emphasis", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Tooling" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: activeDetail.tooling })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "workflow-detail-card emphasis", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Why It Matters" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: activeDetail.purpose })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "workflow-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
               className: "secondary-btn",
@@ -22231,7 +22581,7 @@
               children: "Previous"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
               className: "primary-btn",
@@ -22245,11 +22595,52 @@
       ] })
     ] });
   }
-  var import_react5, import_jsx_runtime5;
+  var import_react7, import_jsx_runtime7, INPUT_HINTS, OUTPUT_HINTS, STEP_DETAIL_HINTS;
   var init_WorkflowView = __esm({
     "frontend/src/views/WorkflowView.jsx"() {
-      import_react5 = __toESM(require_react());
-      import_jsx_runtime5 = __toESM(require_jsx_runtime());
+      import_react7 = __toESM(require_react());
+      import_jsx_runtime7 = __toESM(require_jsx_runtime());
+      INPUT_HINTS = [
+        "Labeled ROI dataset and class folders.",
+        "Prepared ROI features and selected model families.",
+        "Trained artifacts and recorded benchmark metrics.",
+        "Input image and selected inference mode.",
+        "Benchmark and inference outputs for stakeholder review."
+      ];
+      OUTPUT_HINTS = [
+        "Clean training-ready ROI data.",
+        "Model checkpoints for comparison.",
+        "Ranked benchmark leaderboard.",
+        "Annotated detections and OCR text.",
+        "Presentation-ready dashboard narrative."
+      ];
+      STEP_DETAIL_HINTS = [
+        {
+          focus: "Data is organized into clear ROI class groups.",
+          tooling: "Dataset preparation, validation checks, folder structure review.",
+          purpose: "This step ensures every later benchmark is built on consistent labeled samples."
+        },
+        {
+          focus: "The same ROI feature space is pushed through classical and quantum-ready training lanes.",
+          tooling: "ROI encoder, QSVM or VQC training, classical baselines, artifact export.",
+          purpose: "This is where the project compares learning quality instead of relying on one model family only."
+        },
+        {
+          focus: "All trained models are ranked using the same evaluation metrics.",
+          tooling: "Accuracy, macro F1, training time, benchmark report generation.",
+          purpose: "This stage converts raw experiments into a deployable recommendation."
+        },
+        {
+          focus: "A real image is sent through the chosen runtime path.",
+          tooling: "Detection, classification, OCR, annotated output rendering.",
+          purpose: "This proves the work is not only experimental but usable in an end-to-end application."
+        },
+        {
+          focus: "Results are translated into a clear decision story.",
+          tooling: "Dashboard, charts, architecture view, presentation outputs.",
+          purpose: "This step turns technical results into something reviewers and stakeholders can understand quickly."
+        }
+      ];
     }
   });
 
@@ -22273,12 +22664,12 @@
       }
       return option;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "panel-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "eyebrow", children: subtitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "form-grid", children: fields.map((field) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: field.label }),
-        field.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "panel-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "eyebrow", children: subtitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "form-grid", children: fields.map((field) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: field.label }),
+        field.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           "select",
           {
             value: data[field.key],
@@ -22286,10 +22677,10 @@
             onChange: (event) => onChange((current) => ({ ...current, [field.key]: event.target.value })),
             children: field.options.map((option) => {
               const normalized = normalizeOption(option);
-              return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: normalized.value, children: normalized.label }, normalized.value);
+              return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: normalized.value, children: normalized.label }, normalized.value);
             })
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           "input",
           {
             value: data[field.key],
@@ -22298,8 +22689,8 @@
           }
         )
       ] }, field.key)) }),
-      message ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: `form-note ${messageTone}`, children: message }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      message ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: `form-note ${messageTone}`, children: message }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "button",
         {
           className: "primary-btn",
@@ -22311,11 +22702,11 @@
       )
     ] });
   }
-  var import_react6, import_jsx_runtime6;
+  var import_react8, import_jsx_runtime8;
   var init_FormCard = __esm({
     "frontend/src/shared/FormCard.jsx"() {
-      import_react6 = __toESM(require_react());
-      import_jsx_runtime6 = __toESM(require_jsx_runtime());
+      import_react8 = __toESM(require_react());
+      import_jsx_runtime8 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -22350,86 +22741,86 @@
     const suiteProgress = trainingStatus.progress_total > 0 ? `${trainingStatus.progress_current || 0}/${trainingStatus.progress_total}` : "not started";
     const activeTrainingLabel = trainingStatus.active_item || "waiting";
     const savedDetectorCount = detectorWeights?.length || 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "page-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "training-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Training Console" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Manage detector training, ROI model experiments, and saved benchmark suites" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "The training view is organized for research iteration. You can keep the detector fixed, expand only the ROI model suite, reuse compatible saved artifacts, and regenerate the benchmark board when new results are ready." })
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "page-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "training-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Training Console" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Manage detector training, ROI model experiments, and saved benchmark suites" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "The training view is organized for research iteration. You can keep the detector fixed, expand only the ROI model suite, reuse compatible saved artifacts, and regenerate the benchmark board when new results are ready." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Live Status" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: trainingStatus.title || "No active job" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "detail-list compact", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Job Type" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: trainingStatus.job_type || "idle" })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Live Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: trainingStatus.title || "No active job" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "detail-list compact", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Job Type" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: trainingStatus.job_type || "idle" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Active Item" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: activeTrainingLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Active Item" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: activeTrainingLabel })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Suite Progress" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: suiteProgress })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Suite Progress" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: suiteProgress })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Status" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: trainingStatus.progress_status || "idle" })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Status" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: trainingStatus.progress_status || "idle" })
             ] })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `panel-card dataset-card ${detectorReady ? "ready" : "warn"}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Detector Dataset" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: detectorReady ? "YOLO dataset ready" : "Detector dataset missing" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: detectorStatus.message }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dataset-stats", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Train Images" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: detectorStatus.train_images || 0 })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `panel-card dataset-card ${detectorReady ? "ready" : "warn"}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Detector Dataset" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: detectorReady ? "YOLO dataset ready" : "Detector dataset missing" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: detectorStatus.message }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dataset-stats", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Train Images" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: detectorStatus.train_images || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Val Images" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: detectorStatus.val_images || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Val Images" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: detectorStatus.val_images || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Train Labels" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: detectorStatus.train_labels || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Train Labels" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: detectorStatus.train_labels || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Val Labels" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: detectorStatus.val_labels || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Val Labels" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: detectorStatus.val_labels || 0 })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `panel-card dataset-card ${classifierReady ? "ready" : "warn"}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "ROI Dataset" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: classifierReady ? "ROI classifier dataset ready" : "ROI dataset incomplete" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: classifierStatus.message }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dataset-stats", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "chip_packet" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: classifierStatus.class_counts?.chip_packet || 0 })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `panel-card dataset-card ${classifierReady ? "ready" : "warn"}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "ROI Dataset" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: classifierReady ? "ROI classifier dataset ready" : "ROI dataset incomplete" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: classifierStatus.message }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dataset-stats", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "chip_packet" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: classifierStatus.class_counts?.chip_packet || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "medicine_box" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: classifierStatus.class_counts?.medicine_box || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "medicine_box" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: classifierStatus.class_counts?.medicine_box || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "bottle" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: classifierStatus.class_counts?.bottle || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "bottle" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: classifierStatus.class_counts?.bottle || 0 })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "Total ROI Images" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: classifierStatus.total_images || 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Total ROI Images" }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: classifierStatus.total_images || 0 })
             ] })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           FormCard,
           {
             title: "Detector Trainer",
@@ -22456,7 +22847,7 @@
             messageTone: detectorReady ? "success" : "warning"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           FormCard,
           {
             title: "Single ROI Model Trainer",
@@ -22483,8 +22874,8 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           FormCard,
           {
             title: "Comparison Suite Runner",
@@ -22518,12 +22909,12 @@
             messageTone: "success"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Quick Actions" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Fastest way to expand the benchmark board" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: savedDetectorCount > 0 ? `Saved detector weights found: ${savedDetectorCount}. You can keep detector training fixed and focus on ROI model comparisons.` : "No saved detector weights were found yet. ROI-only benchmarking is still available and full-scene detection can be added later." }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "button-stack", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Quick Actions" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Fastest way to expand the benchmark board" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: savedDetectorCount > 0 ? `Saved detector weights found: ${savedDetectorCount}. You can keep detector training fixed and focus on ROI model comparisons.` : "No saved detector weights were found yet. ROI-only benchmarking is still available and full-scene detection can be added later." }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "button-stack", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               "button",
               {
                 className: "primary-btn",
@@ -22533,7 +22924,7 @@
                 children: "Train All ROI Models"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               "button",
               {
                 className: "secondary-btn",
@@ -22546,53 +22937,53 @@
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-card log-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Live Job Stream" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: trainingStatus.title || "Idle" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "status-line", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: trainingStatus.job_type || "no active job" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: trainingStatus.training ? "Running" : trainingStatus.return_code === 0 ? "Completed" : trainingStatus.return_code === 1 ? "Failed" : "Idle" })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card log-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Live Job Stream" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: trainingStatus.title || "Idle" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "status-line", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: trainingStatus.job_type || "no active job" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: trainingStatus.training ? "Running" : trainingStatus.return_code === 0 ? "Completed" : trainingStatus.return_code === 1 ? "Failed" : "Idle" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "log-stream", children: (trainingStatus.status_messages || []).slice().reverse().map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "log-line", children: line }, `${line}-${index}`)) })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "log-stream", children: (trainingStatus.status_messages || []).slice().reverse().map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "log-line", children: line }, `${line}-${index}`)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Model Inventory" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: `${(availableModels || []).length} trained ROI artifacts available` }),
-          (availableModels || []).length ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "catalog-grid compact", children: availableModels.map((item) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "catalog-card compact", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "step-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: item.display_name }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `family-chip ${item.model_family}`, children: item.model_family })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Model Inventory" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: `${(availableModels || []).length} trained ROI artifacts available` }),
+          (availableModels || []).length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "catalog-grid compact", children: availableModels.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("article", { className: "catalog-card compact", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "step-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: item.display_name }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `family-chip ${item.model_family}`, children: item.model_family })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: `${(item.accuracy * 100).toFixed(2)}% accuracy | ${(item.macro_f1 * 100).toFixed(2)}% macro F1` }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "hint-text", children: item.kernel_name })
-          ] }, item.artifact_path)) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "empty-text", children: "No trained classifier artifacts yet. Start one ROI model or run a full suite." })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: `${(item.accuracy * 100).toFixed(2)}% accuracy | ${(item.macro_f1 * 100).toFixed(2)}% macro F1` }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "hint-text", children: item.kernel_name })
+          ] }, item.artifact_path)) }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "empty-text", children: "No trained classifier artifacts yet. Start one ROI model or run a full suite." })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "eyebrow", children: "Supported ROI Model Families" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Available comparison menu" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "catalog-grid", children: (modelCatalog || []).map((item) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "catalog-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "step-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: item.display_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `family-chip ${item.family}`, children: item.family })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Supported ROI Model Families" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Available comparison menu" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "catalog-grid", children: (modelCatalog || []).map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("article", { className: "catalog-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "step-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: item.display_name }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `family-chip ${item.family}`, children: item.family })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: item.summary }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "meta-chip-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "chip", children: item.kernel_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "chip", children: item.feature_map_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "chip", children: item.ansatz_name })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: item.summary }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "meta-chip-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "chip", children: item.kernel_name }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "chip", children: item.feature_map_name }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "chip", children: item.ansatz_name })
           ] })
         ] }, item.model_type)) })
       ] })
     ] });
   }
-  var import_react7, import_jsx_runtime7;
+  var import_react9, import_jsx_runtime9;
   var init_TrainingView = __esm({
     "frontend/src/views/TrainingView.jsx"() {
-      import_react7 = __toESM(require_react());
+      import_react9 = __toESM(require_react());
       init_FormCard();
-      import_jsx_runtime7 = __toESM(require_jsx_runtime());
+      import_jsx_runtime9 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -22610,28 +23001,28 @@
       if (row.artifact_reused) meta.push("reused");
       return meta;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: `panel-card ${fullWidth ? "full-width" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "eyebrow", children: "Benchmark Data" }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: title }),
-      rows && rows.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "benchmark-list", children: rows.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "benchmark-row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: row.pipeline || row.name || row.model }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: row.summary || row.notes || row.encoding || row.metric || "benchmark entry" }),
-          buildMeta(row).length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "meta-chip-row", children: buildMeta(row).map((item) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "chip benchmark-chip", children: item }, `${row.name || row.pipeline}-${item}`)) }) : null
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `panel-card ${fullWidth ? "full-width" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Benchmark Data" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: title }),
+      rows && rows.length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "benchmark-list", children: rows.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "benchmark-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: row.pipeline || row.name || row.model }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: row.summary || row.notes || row.encoding || row.metric || "benchmark entry" }),
+          buildMeta(row).length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "meta-chip-row", children: buildMeta(row).map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "chip benchmark-chip", children: item }, `${row.name || row.pipeline}-${item}`)) }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "benchmark-score", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: typeof row.score === "string" ? row.score : `${((row.accuracy || row.Accuracy || 0) * 100).toFixed(2)}%` }),
-          row.macro_f1 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: `F1 ${(row.macro_f1 * 100).toFixed(2)}%` }) : null,
-          row.train_time_seconds ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: `${row.train_time_seconds.toFixed(1)} s` }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "benchmark-score", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: typeof row.score === "string" ? row.score : `${((row.accuracy || row.Accuracy || 0) * 100).toFixed(2)}%` }),
+          row.macro_f1 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: `F1 ${(row.macro_f1 * 100).toFixed(2)}%` }) : null,
+          row.train_time_seconds ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: `${row.train_time_seconds.toFixed(1)} s` }) : null
         ] })
-      ] }, `${row.name || row.pipeline || row.model}-${index}`)) }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "empty-text", children: emptyText })
+      ] }, `${row.name || row.pipeline || row.model}-${index}`)) }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "empty-text", children: emptyText })
     ] });
   }
-  var import_react8, import_jsx_runtime8;
+  var import_react10, import_jsx_runtime10;
   var init_BenchmarkCard = __esm({
     "frontend/src/shared/BenchmarkCard.jsx"() {
-      import_react8 = __toESM(require_react());
-      import_jsx_runtime8 = __toESM(require_jsx_runtime());
+      import_react10 = __toESM(require_react());
+      import_jsx_runtime10 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -22660,42 +23051,42 @@
       y: Number(item.accuracy || 0) * 100,
       family: item.model_family
     }));
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "page-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "panel-card benchmark-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Benchmark Control Board" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: `${recommendation.detector_backend || "pending"} + ${recommendation.classifier_name} + ${recommendation.ocr_backend}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "The benchmark board compares every saved classifier model on the same ROI dataset and surfaces the current best stack for the end-to-end pipeline." })
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "page-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card benchmark-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Benchmark Dashboard" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: `${recommendation.detector_backend || "pending"} + ${recommendation.classifier_name} + ${recommendation.ocr_backend}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Compare saved classifier models on the same ROI dataset and track the current best end-to-end pipeline." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "benchmark-hero-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `family-chip ${recommendation.classifier_family || "neutral"}`, children: recommendation.classifier_family || "unknown" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "chip", children: benchmark.generated_at ? "report ready" : "report pending" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "benchmark-hero-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `family-chip ${recommendation.classifier_family || "neutral"}`, children: recommendation.classifier_family || "unknown" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "chip", children: benchmark.generated_at ? "report ready" : "report pending" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "overview-kpi-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Best Overall Pipeline" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: bestOverall ? `${(Number(bestOverall.accuracy || 0) * 100).toFixed(2)}%` : "N/A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: bestOverall?.classifier_name || "No ranked pipeline yet" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "overview-kpi-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "kpi-panel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Best Overall Pipeline" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: bestOverall ? `${(Number(bestOverall.accuracy || 0) * 100).toFixed(2)}%` : "N/A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: bestOverall?.classifier_name || "No ranked pipeline yet" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Best Classical Model" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: bestClassical ? formatPercent2(bestClassical.accuracy) : "N/A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: bestClassical?.name || "No classical model yet" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "kpi-panel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Best Classical Model" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: bestClassical ? formatPercent2(bestClassical.accuracy) : "N/A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: bestClassical?.name || "No classical model yet" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Best Quantum Model" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: bestQuantum ? formatPercent2(bestQuantum.accuracy) : "N/A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: bestQuantum?.name || "No quantum model yet" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "kpi-panel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Best Quantum Model" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: bestQuantum ? formatPercent2(bestQuantum.accuracy) : "N/A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: bestQuantum?.name || "No quantum model yet" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "kpi-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Detector mAP50-95" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: detector ? formatPercent2(detector.accuracy) : "N/A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: detector?.name || "Detector benchmark pending" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "kpi-panel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Detector mAP50-95" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: detector ? formatPercent2(detector.accuracy) : "N/A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: detector?.name || "Detector benchmark pending" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid three", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card-grid three", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           BarChartCard,
           {
             title: "Accuracy by Model",
@@ -22706,7 +23097,7 @@
             emptyText: "No classifier benchmark data yet."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           BarChartCard,
           {
             title: "Macro F1 by Model",
@@ -22717,7 +23108,7 @@
             emptyText: "No macro F1 data yet."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           BarChartCard,
           {
             title: "Training Time by Model",
@@ -22729,8 +23120,8 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid three", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card-grid three", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           BarChartCard,
           {
             title: "Family Average Accuracy",
@@ -22741,7 +23132,7 @@
             emptyText: "Family summary appears after benchmarking."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           BarChartCard,
           {
             title: "Detector Benchmark",
@@ -22752,7 +23143,7 @@
             emptyText: "Detector chart appears after detector training."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           ScatterPlotCard,
           {
             title: "Accuracy vs Training Time",
@@ -22762,98 +23153,98 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "All Classifier Models" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Full comparison table" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "result-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Model" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Family" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Encoding" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Kernel / Ansatz" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Accuracy" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Macro F1" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Train Time" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "All Classifier Models" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Full comparison table" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "result-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Model" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Family" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Encoding" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Kernel / Ansatz" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Accuracy" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Macro F1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Train Time" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: classifiers.map((row) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: row.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "table-subline", children: row.summary })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: classifiers.map((row) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("td", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: row.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "table-subline", children: row.summary })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `family-chip ${row.model_family}`, children: row.model_family }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.encoding }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.ansatz_name && row.ansatz_name !== "none" ? `${row.kernel_name} / ${row.ansatz_name}` : row.kernel_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: `${(Number(row.accuracy || 0) * 100).toFixed(2)}%` }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: `${(Number(row.macro_f1 || 0) * 100).toFixed(2)}%` }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: `${Number(row.train_time_seconds || 0).toFixed(1)} s` })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `family-chip ${row.model_family}`, children: row.model_family }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.encoding }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.ansatz_name && row.ansatz_name !== "none" ? `${row.kernel_name} / ${row.ansatz_name}` : row.kernel_name }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: `${(Number(row.accuracy || 0) * 100).toFixed(2)}%` }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: `${(Number(row.macro_f1 || 0) * 100).toFixed(2)}%` }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: `${Number(row.train_time_seconds || 0).toFixed(1)} s` })
           ] }, `${row.name}-${row.artifact_path}`)) })
         ] }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Overall Pipeline Leaderboard" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "End-to-end ranking view" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "result-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Pipeline" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Family" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Composite Score" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Macro F1" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Notes" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Overall Pipeline Leaderboard" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "End-to-end ranking view" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "result-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Pipeline" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Family" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Composite Score" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Macro F1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: "Notes" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: overall.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: row.pipeline }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `family-chip ${row.classifier_family || "neutral"}`, children: row.classifier_family || "unknown" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: `${(Number(row.accuracy || 0) * 100).toFixed(2)}%` }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: `${(Number(row.macro_f1 || 0) * 100).toFixed(2)}%` }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.notes })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: overall.map((row, index) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: row.pipeline }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `family-chip ${row.classifier_family || "neutral"}`, children: row.classifier_family || "unknown" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: `${(Number(row.accuracy || 0) * 100).toFixed(2)}%` }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: `${(Number(row.macro_f1 || 0) * 100).toFixed(2)}%` }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.notes })
           ] }, `${row.pipeline}-${index}`)) })
         ] }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(BenchmarkCard, { title: "Detector Benchmarks", rows: detectors, emptyText: "No detector summary files yet." }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(BenchmarkCard, { title: "OCR Benchmarks", rows: benchmark.ocr, emptyText: "OCR benchmark entries are not available yet." })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(BenchmarkCard, { title: "Detector Benchmarks", rows: detectors, emptyText: "No detector summary files yet." }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(BenchmarkCard, { title: "OCR Benchmarks", rows: benchmark.ocr, emptyText: "OCR benchmark entries are not available yet." })
       ] }),
-      approachComparison?.rows?.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Approach Comparison" }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: approachComparison.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "result-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: approachComparison.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: column }, column)) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: approachComparison.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.approach }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.how }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.advantages }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.disadvantages }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.best_use })
+      approachComparison?.rows?.length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Approach Comparison" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: approachComparison.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "result-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tr", { children: approachComparison.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: column }, column)) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: approachComparison.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.approach }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.how }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.advantages }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.disadvantages }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.best_use })
           ] }, row.approach)) })
         ] }) })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card-grid three", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card insight-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Why Quantum Can Matter" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Research justification" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "briefing-list", children: quantumNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: note }, note)) })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card-grid three", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card insight-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Why Quantum Can Matter" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Research justification" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "briefing-list", children: quantumNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: note }, note)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card insight-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Limits and Tradeoffs" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "What to communicate honestly" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "briefing-list", children: limitNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: note }, note)) })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card insight-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Limits and Tradeoffs" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "What to communicate honestly" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "briefing-list", children: limitNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: note }, note)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-card insight-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "eyebrow", children: "Recommended Direction" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "What is better to do next" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "briefing-list", children: decisionNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: note }, note)) })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card insight-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Recommended Direction" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "What is better to do next" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "briefing-list", children: decisionNotes.map((note) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: note }, note)) })
         ] })
       ] })
     ] });
   }
-  var import_react9, import_jsx_runtime9;
+  var import_react11, import_jsx_runtime11;
   var init_BenchmarksView = __esm({
     "frontend/src/views/BenchmarksView.jsx"() {
-      import_react9 = __toESM(require_react());
+      import_react11 = __toESM(require_react());
       init_BenchmarkCard();
       init_BarChartCard();
       init_ScatterPlotCard();
-      import_jsx_runtime9 = __toESM(require_jsx_runtime());
+      import_jsx_runtime11 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -22907,49 +23298,49 @@
         predictions: predictions || "N/A"
       };
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "page-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "panel-card inference-control-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "panel-title-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Upload Inference" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Run one model or compare every saved model on the same image" })
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "page-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "panel-card inference-control-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "panel-title-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Upload Inference" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Run one model or compare every saved model on the same image" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "chip", children: recommendation.ready ? "inference ready" : "locked" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "chip", children: recommendation.ready ? "inference ready" : "locked" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: recommendation.mode === "classifier_only" ? "Upload a cropped single-object image. The system will classify the object, extract text, and compare the saved ROI models." : "Upload a full image. The pipeline will detect objects, classify them, draw the final output, and compare selected models on the same detected regions." }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "control-grid", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Inference Mode" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: recommendation.mode === "classifier_only" ? "Upload a cropped single-object image. The system will classify the object, extract text, and compare the saved ROI models." : "Upload a full image. The pipeline will detect objects, classify them, draw the final output, and compare selected models on the same detected regions." }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "control-grid", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Inference Mode" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
               "select",
               {
                 value: inferenceForm.mode,
                 onChange: (event) => setInferenceForm((current) => ({ ...current, mode: event.target.value })),
                 disabled: trainingRunning || !recommendation.ready,
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: "recommended", children: "recommended benchmark winner" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: "selected", children: "selected saved model" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: "all", children: "run all saved models" })
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "recommended", children: "recommended benchmark winner" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "selected", children: "selected saved model" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "all", children: "run all saved models" })
                 ]
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Classifier Artifact" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Classifier Artifact" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
               "select",
               {
                 value: inferenceForm.classifier_artifact,
                 onChange: (event) => setInferenceForm((current) => ({ ...current, classifier_artifact: event.target.value })),
                 disabled: trainingRunning || !recommendation.ready || inferenceForm.mode === "recommended",
-                children: modelOptions.map((option) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("option", { value: option.value, children: option.label }, option.value))
+                children: modelOptions.map((option) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: option.value, children: option.label }, option.value))
               }
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "upload-zone", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: uploadFile ? uploadFile.name : "Choose an image file" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "upload-zone", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: uploadFile ? uploadFile.name : "Choose an image file" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             "input",
             {
               type: "file",
@@ -22959,8 +23350,8 @@
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "button-stack", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "button-stack", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             "button",
             {
               className: "primary-btn",
@@ -22970,20 +23361,20 @@
               children: busyAction === "analysis" ? "Analyzing..." : "Analyze Image"
             }
           ),
-          !recommendation.ready ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "hint-text", children: "Train or add artifacts to unlock inference." }) : null
+          !recommendation.ready ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "hint-text", children: "Train or add artifacts to unlock inference." }) : null
         ] })
       ] }),
-      analysis ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "inference-result-layout", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("article", { className: "panel-card image-focus-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "panel-title-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Final Output" }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Rendered prediction image" })
+      analysis ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "inference-result-layout", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("article", { className: "panel-card image-focus-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "panel-title-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Final Output" }),
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Rendered prediction image" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "chip", children: `${analysis.num_detections} object(s)` })
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "chip", children: `${analysis.num_detections} object(s)` })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
               "img",
               {
                 className: "result-hero-image",
@@ -22992,44 +23383,44 @@
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "result-side-stack", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "panel-card", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Result Summary" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: analysis.pipeline_used?.classifier_name || recommendation.classifier_name }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "detail-list", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Comparison Mode" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: analysis.comparison_mode })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "result-side-stack", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "panel-card", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Result Summary" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: analysis.pipeline_used?.classifier_name || recommendation.classifier_name }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "detail-list", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Comparison Mode" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: analysis.comparison_mode })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "OCR Backend" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: analysis.pipeline_used?.ocr_backend || recommendation.ocr_backend })
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "OCR Backend" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: analysis.pipeline_used?.ocr_backend || recommendation.ocr_backend })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Evaluated Models" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: analysis.pipeline_used?.evaluated_models?.length || modelComparison.length })
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Evaluated Models" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: analysis.pipeline_used?.evaluated_models?.length || modelComparison.length })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Saved JSON" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: analysis.saved_json ? "available" : "not saved" })
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Saved JSON" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: analysis.saved_json ? "available" : "not saved" })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "panel-card", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Technical Flow" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Pipeline stages" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "timeline-list compact", children: technicalStages.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "timeline-item", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "timeline-index", children: String(index + 1).padStart(2, "0") }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: step.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: step.summary })
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "panel-card", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Technical Flow" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Pipeline stages" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "timeline-list compact", children: technicalStages.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "timeline-item", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "timeline-index", children: String(index + 1).padStart(2, "0") }),
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: step.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: step.summary })
                 ] })
               ] }, step.name)) })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "card-grid three", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "card-grid three", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             BarChartCard,
             {
               title: "Benchmark Accuracy",
@@ -23040,7 +23431,7 @@
               emptyText: "Accuracy chart appears after analysis."
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             BarChartCard,
             {
               title: "Live Model Runtime",
@@ -23051,7 +23442,7 @@
               emptyText: "Model runtime comparison appears after analysis."
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             BarChartCard,
             {
               title: "Pipeline Stage Runtime",
@@ -23063,57 +23454,57 @@
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "Detected Objects" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Predicted labels and extracted text" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("table", { className: "result-table", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "#" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Predicted Label" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Extracted Text" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "OCR Backend" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Text Boxes" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Detected Objects" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Predicted labels and extracted text" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "result-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "#" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Predicted Label" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Extracted Text" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "OCR Backend" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Text Boxes" })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("tbody", { children: objectResults.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: index + 1 }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: item.object_label }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: item.extracted_text }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: item.ocr_backend }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: item.text_box_count ?? item.text_boxes?.length ?? 0 })
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: objectResults.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: index + 1 }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: item.object_label }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: item.extracted_text }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: item.ocr_backend }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: item.text_box_count ?? item.text_boxes?.length ?? 0 })
             ] }, `${item.object_label}-${index}`)) })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "eyebrow", children: "All Models Comparison" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: `${modelTableRows.length} model(s) evaluated on this image` }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("table", { className: "result-table", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Model" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Family" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Prediction(s)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Accuracy" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Macro F1" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: "Runtime" })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "All Models Comparison" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: `${modelTableRows.length} model(s) evaluated on this image` }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "result-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Model" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Family" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Prediction(s)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Accuracy" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Macro F1" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: "Runtime" })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("tbody", { children: modelTableRows.map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("strong", { children: item.display_name }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: `family-chip ${item.model_family}`, children: item.model_family }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: item.predictions }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: `${(Number(item.accuracy || 0) * 100).toFixed(2)}%` }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: `${(Number(item.macro_f1 || 0) * 100).toFixed(2)}%` }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("td", { children: `${Number(item.avg_runtime_ms || 0).toFixed(2)} ms` })
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: modelTableRows.map((item) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: item.display_name }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: `family-chip ${item.model_family}`, children: item.model_family }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: item.predictions }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: `${(Number(item.accuracy || 0) * 100).toFixed(2)}%` }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: `${(Number(item.macro_f1 || 0) * 100).toFixed(2)}%` }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { children: `${Number(item.avg_runtime_ms || 0).toFixed(2)} ms` })
             ] }, item.artifact_path)) })
           ] }) })
         ] })
       ] }) : null
     ] });
   }
-  var import_react10, import_jsx_runtime10;
+  var import_react12, import_jsx_runtime12;
   var init_InferenceView = __esm({
     "frontend/src/views/InferenceView.jsx"() {
-      import_react10 = __toESM(require_react());
+      import_react12 = __toESM(require_react());
       init_BarChartCard();
-      import_jsx_runtime10 = __toESM(require_jsx_runtime());
+      import_jsx_runtime12 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -23121,88 +23512,187 @@
   function FutureLabView({ projectBrief, recommendation, benchmark, modelCatalog }) {
     const sections = Object.values(projectBrief || {}).filter((section) => Array.isArray(section?.points));
     const approachComparison = projectBrief?.approach_comparison;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "page-grid", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Research Briefing" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Presentation-ready notes for review, manager discussion, and project defense" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "This page reframes the platform as a QML object-detection research and development project. It helps explain why hybrid quantum methods are being tested, where classical methods currently win, and how the comparison should be interpreted professionally." })
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "page-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "eyebrow", children: "Research Briefing" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: "Presentation-ready notes for review, manager discussion, and project defense" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: "This page reframes the platform as a QML object-detection research and development project. It helps explain why hybrid quantum methods are being tested, where classical methods currently win, and how the comparison should be interpreted professionally." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "card-grid two", children: sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card model-room", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-title-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h4", { children: section.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "room-tag", children: "briefing" })
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { className: "card-grid two", children: sections.map((section) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "panel-card model-room", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "panel-title-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h4", { children: section.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "room-tag", children: "briefing" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "briefing-list", children: section.points.map((point) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: point }, point)) })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "briefing-list", children: section.points.map((point) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: point }, point)) })
       ] }, section.title)) }),
-      approachComparison?.rows?.length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Approach Matrix" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: approachComparison.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("table", { className: "result-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tr", { children: approachComparison.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("th", { children: column }, column)) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("tbody", { children: approachComparison.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.approach }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.how }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.advantages }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.disadvantages }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("td", { children: row.best_use })
+      approachComparison?.rows?.length ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "eyebrow", children: "Approach Matrix" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: approachComparison.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("table", { className: "result-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("tr", { children: approachComparison.columns.map((column) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: column }, column)) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("tbody", { children: approachComparison.rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("td", { children: row.approach }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("td", { children: row.how }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("td", { children: row.advantages }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("td", { children: row.disadvantages }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("td", { children: row.best_use })
           ] }, row.approach)) })
         ] }) })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "card-grid two", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Current Winner" }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: recommendation.classifier_name }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: `Classifier family: ${recommendation.classifier_family || "unknown"}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: recommendation.classifier_family === "quantum" ? "The current benchmark winner is quantum-oriented, which means the research track is already providing measurable value on this dataset." : "The current benchmark winner is a classical baseline, which is still a strong research outcome because it defines the real bar that quantum methods must beat or complement." })
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "card-grid two", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "eyebrow", children: "Current Winner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: recommendation.classifier_name }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: `Classifier family: ${recommendation.classifier_family || "unknown"}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: recommendation.classifier_family === "quantum" ? "The current benchmark winner is quantum-oriented, which means the research track is already providing measurable value on this dataset." : "The current benchmark winner is a classical baseline, which is still a strong research outcome because it defines the real bar that quantum methods must beat or complement." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "panel-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Benchmark Narrative" }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "How to present the findings" }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "briefing-list", children: (benchmark.notes || []).map((note) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: note }, note)) })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "panel-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "eyebrow", children: "Benchmark Narrative" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: "How to present the findings" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "briefing-list", children: (benchmark.notes || []).map((note) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: note }, note)) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "panel-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "eyebrow", children: "Model Family Notes" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "How to talk about the compared models" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "catalog-grid", children: (modelCatalog || []).map((item) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("article", { className: "catalog-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "step-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("strong", { children: item.display_name }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: `family-chip ${item.family}`, children: item.family })
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "panel-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "eyebrow", children: "Model Family Notes" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h3", { children: "How to talk about the compared models" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "catalog-grid", children: (modelCatalog || []).map((item) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("article", { className: "catalog-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "step-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { children: item.display_name }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: `family-chip ${item.family}`, children: item.family })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: item.summary }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "hint-text", children: `Strength: ${item.strengths}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "hint-text", children: `Limit: ${item.limitations}` })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { children: item.summary }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "hint-text", children: `Strength: ${item.strengths}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "hint-text", children: `Limit: ${item.limitations}` })
         ] }, item.model_type)) })
       ] })
     ] });
   }
-  var import_react11, import_jsx_runtime11;
+  var import_react13, import_jsx_runtime13;
   var init_FutureLabView = __esm({
     "frontend/src/views/FutureLabView.jsx"() {
-      import_react11 = __toESM(require_react());
-      import_jsx_runtime11 = __toESM(require_jsx_runtime());
+      import_react13 = __toESM(require_react());
+      import_jsx_runtime13 = __toESM(require_jsx_runtime());
     }
   });
 
   // frontend/src/App.jsx
-  function formatPercent3(value) {
-    return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(2)}%` : "N/A";
+  function createFallbackDashboard() {
+    return {
+      analysis: null,
+      dependency_status: [],
+      inventory: {
+        detector_weights: [],
+        classifier_artifacts: [],
+        benchmark_report: null
+      },
+      recommendation: {
+        ready: false,
+        mode: "classifier_only",
+        source: "offline_preview",
+        detector_backend: null,
+        detector_weights: null,
+        classifier_artifact: null,
+        classifier_name: "Benchmark recommendation pending",
+        classifier_family: "unknown",
+        ocr_backend: "ensemble",
+        notes: []
+      },
+      benchmark: {
+        overall: [],
+        detectors: [],
+        classifiers: [],
+        ocr: [],
+        family_summary: [],
+        charts: {
+          classifier_accuracy_pct: [],
+          classifier_macro_f1_pct: [],
+          classifier_train_time_s: [],
+          detector_map_pct: [],
+          family_avg_accuracy_pct: []
+        },
+        notes: [],
+        generated_at: "",
+        has_report: false
+      },
+      dataset_status: {
+        detector: { ready: false, message: "Connect the backend to inspect detector data." },
+        classifier: { ready: false, message: "Connect the backend to inspect ROI classifier data." }
+      },
+      supported_classes: ["chip_packet", "medicine_box", "bottle"],
+      available_models: [],
+      model_catalog: [],
+      training_status: {
+        training: false,
+        job_type: "",
+        title: "",
+        started_at: 0,
+        return_code: null,
+        active_item: "",
+        progress_current: 0,
+        progress_total: 0,
+        progress_status: "",
+        status_messages: []
+      },
+      path_hints: {
+        detector_dataset_yaml: "",
+        detector_base_model: "yolov8n.pt",
+        detector_project: "runs",
+        detector_name: "qml_ocr_detector",
+        classifier_dataset_dir: "",
+        classifier_artifact_path: "artifacts/hybrid_qml_classifier.pkl",
+        classifier_summary_path: "artifacts/hybrid_qml_classifier.summary.json",
+        classifier_suite_artifacts_dir: "artifacts"
+      },
+      flow_steps: FALLBACK_FLOW_STEPS,
+      project_brief: FALLBACK_PROJECT_BRIEF
+    };
   }
-  function formatDateTime(value) {
-    if (!value) return "Not generated yet";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleString();
+  function normalizeDashboardPayload(payload) {
+    const fallback = createFallbackDashboard();
+    const next = payload || {};
+    return {
+      ...fallback,
+      ...next,
+      inventory: { ...fallback.inventory, ...next.inventory || {} },
+      recommendation: { ...fallback.recommendation, ...next.recommendation || {} },
+      benchmark: {
+        ...fallback.benchmark,
+        ...next.benchmark || {},
+        charts: {
+          ...fallback.benchmark.charts,
+          ...next.benchmark?.charts || {}
+        }
+      },
+      dataset_status: {
+        detector: { ...fallback.dataset_status.detector, ...next.dataset_status?.detector || {} },
+        classifier: { ...fallback.dataset_status.classifier, ...next.dataset_status?.classifier || {} }
+      },
+      training_status: { ...fallback.training_status, ...next.training_status || {} },
+      path_hints: { ...fallback.path_hints, ...next.path_hints || {} },
+      supported_classes: Array.isArray(next.supported_classes) ? next.supported_classes : fallback.supported_classes,
+      available_models: Array.isArray(next.available_models) ? next.available_models : fallback.available_models,
+      model_catalog: Array.isArray(next.model_catalog) ? next.model_catalog : fallback.model_catalog,
+      dependency_status: Array.isArray(next.dependency_status) ? next.dependency_status : fallback.dependency_status,
+      flow_steps: Array.isArray(next.flow_steps) && next.flow_steps.length ? next.flow_steps : fallback.flow_steps,
+      project_brief: next.project_brief || fallback.project_brief
+    };
   }
   function App() {
-    const [dashboard, setDashboard] = (0, import_react12.useState)(null);
-    const [analysis, setAnalysis] = (0, import_react12.useState)(null);
-    const [activeView, setActiveView] = (0, import_react12.useState)("overview");
-    const [activeStep, setActiveStep] = (0, import_react12.useState)(0);
-    const [notice, setNotice] = (0, import_react12.useState)(null);
-    const [busyAction, setBusyAction] = (0, import_react12.useState)("");
-    const [uploadFile, setUploadFile] = (0, import_react12.useState)(null);
-    const [detectorForm, setDetectorForm] = (0, import_react12.useState)({
+    const [dashboard, setDashboard] = (0, import_react14.useState)(() => createFallbackDashboard());
+    const [analysis, setAnalysis] = (0, import_react14.useState)(null);
+    const [activeView, setActiveView] = (0, import_react14.useState)("overview");
+    const [showLanding, setShowLanding] = (0, import_react14.useState)(true);
+    const [theme, setTheme] = (0, import_react14.useState)(() => {
+      if (typeof window === "undefined") return "light";
+      const saved = window.localStorage.getItem("ui-theme");
+      return saved === "dark" ? "dark" : "light";
+    });
+    const [bootState, setBootState] = (0, import_react14.useState)("loading");
+    const [activeStep, setActiveStep] = (0, import_react14.useState)(0);
+    const [notice, setNotice] = (0, import_react14.useState)(null);
+    const [busyAction, setBusyAction] = (0, import_react14.useState)("");
+    const [uploadFile, setUploadFile] = (0, import_react14.useState)(null);
+    const [detectorForm, setDetectorForm] = (0, import_react14.useState)({
       dataset_yaml: "",
       model: "yolov8n.pt",
       epochs: "50",
@@ -23214,7 +23704,7 @@
       summary_path: "artifacts/qml_ocr_detector.summary.json",
       reuse_existing: "true"
     });
-    const [classifierForm, setClassifierForm] = (0, import_react12.useState)({
+    const [classifierForm, setClassifierForm] = (0, import_react14.useState)({
       dataset_dir: "",
       artifact_path: "artifacts/hybrid_qml_classifier.pkl",
       model_type: "qsvc",
@@ -23225,7 +23715,7 @@
       summary_path: "artifacts/hybrid_qml_classifier.summary.json",
       reuse_existing: "true"
     });
-    const [suiteForm, setSuiteForm] = (0, import_react12.useState)({
+    const [suiteForm, setSuiteForm] = (0, import_react14.useState)({
       dataset_dir: "",
       artifacts_dir: "artifacts",
       profile: "core",
@@ -23233,14 +23723,15 @@
       device: "cpu",
       reuse_existing: "true"
     });
-    const [inferenceForm, setInferenceForm] = (0, import_react12.useState)({
+    const [inferenceForm, setInferenceForm] = (0, import_react14.useState)({
       mode: "recommended",
       classifier_artifact: ""
     });
-    const previousTraining = (0, import_react12.useRef)(false);
+    const previousTraining = (0, import_react14.useRef)(false);
     async function loadDashboard() {
-      const data = await fetchJson("/api/dashboard");
+      const data = normalizeDashboardPayload(await fetchJson("/api/dashboard"));
       setDashboard(data);
+      setBootState("ready");
       if (data.path_hints) {
         setDetectorForm((current) => ({
           ...current,
@@ -23266,17 +23757,24 @@
         }));
       }
     }
-    (0, import_react12.useEffect)(() => {
-      loadDashboard().catch((error) => setNotice({ tone: "error", text: error.message }));
+    (0, import_react14.useEffect)(() => {
+      loadDashboard().catch((error) => {
+        setBootState("error");
+        setDashboard((current) => normalizeDashboardPayload(current));
+        setNotice({
+          tone: "error",
+          text: `${error.message}. Showing the redesigned interface in offline preview mode until the backend responds.`
+        });
+      });
     }, []);
-    (0, import_react12.useEffect)(() => {
+    (0, import_react14.useEffect)(() => {
       const timer = window.setInterval(async () => {
         try {
           const status = await fetchJson("/api/status");
-          setDashboard((current) => {
-            if (!current) return current;
-            return { ...current, training_status: status };
-          });
+          setDashboard((current) => ({
+            ...current,
+            training_status: { ...current.training_status || {}, ...status }
+          }));
           if (previousTraining.current && !status.training) {
             loadDashboard().catch(() => {
             });
@@ -23288,6 +23786,30 @@
       }, 2500);
       return () => window.clearInterval(timer);
     }, []);
+    (0, import_react14.useEffect)(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }, [activeView, showLanding]);
+    (0, import_react14.useEffect)(() => {
+      if (typeof document === "undefined") return;
+      document.documentElement.setAttribute("data-theme", theme);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("ui-theme", theme);
+      }
+    }, [theme]);
+    function openWorkspace(nextView = "overview") {
+      (0, import_react14.startTransition)(() => {
+        setActiveView(nextView);
+        setShowLanding(false);
+      });
+    }
+    function openLanding() {
+      (0, import_react14.startTransition)(() => {
+        setShowLanding(true);
+      });
+    }
+    function toggleTheme() {
+      setTheme((current) => current === "dark" ? "light" : "dark");
+    }
     async function postJson(url, payload, successTargetView) {
       setBusyAction(successTargetView);
       try {
@@ -23322,7 +23844,7 @@
           body: formData
         });
         setAnalysis(result.analysis);
-        setActiveView("inference");
+        openWorkspace("inference");
         setNotice({ tone: "success", text: "Pipeline analysis completed." });
       } catch (error) {
         setNotice({ tone: "error", text: error.message });
@@ -23330,114 +23852,98 @@
         setBusyAction("");
       }
     }
-    if (!dashboard) {
-      return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "app-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "loading-orb" }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "QML Vision Research Console" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h1", { children: "Preparing the workspace" })
+    if (bootState === "loading") {
+      return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "app-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "loading-galaxy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "loading-orb" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "loading-orb secondary" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "loading-copy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "eyebrow", children: "Quantum Vision Studio" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { children: "Preparing the redesigned workspace" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { children: "Loading benchmarks, saved artifacts, and pipeline telemetry." })
         ] })
       ] });
     }
     const trainingStatus = dashboard.training_status || { training: false, status_messages: [] };
     const recommendation = dashboard.recommendation || {};
     const benchmark = dashboard.benchmark || {};
-    const familySummary = benchmark.family_summary || [];
-    const classicalSummary = familySummary.find((item) => item.family === "classical");
-    const quantumSummary = familySummary.find((item) => item.family === "quantum");
     const activeNav = NAV_ITEMS.find((item) => item.id === activeView) || NAV_ITEMS[0];
-    const benchmarkGeneratedAt = formatDateTime(benchmark.generated_at);
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("aside", { className: "sidebar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "brand-block", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "brand-mark", children: "QV" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "Research UI" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h1", { children: "Quantum Vision Studio" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "brand-copy", children: "QML object-detection, benchmarking, and OCR research workspace" })
+    if (showLanding) {
+      return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+        LandingView,
+        {
+          dashboard,
+          recommendation,
+          benchmark,
+          trainingStatus,
+          backendState: bootState,
+          theme,
+          notice,
+          onDismissNotice: () => setNotice(null),
+          onToggleTheme: toggleTheme,
+          onRefresh: () => loadDashboard().catch(
+            (error) => setNotice({ tone: "error", text: `${error.message}. The preview stays available while the backend reconnects.` })
+          ),
+          onEnterWorkspace: openWorkspace
+        }
+      );
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dashboard-shell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("header", { className: "dashboard-topbar compact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dashboard-topbar-main compact", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dashboard-mini-brand", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "brand-mark", children: "QV" }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { children: activeNav.label })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "dashboard-actions compact", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { className: "ghost-btn", type: "button", onClick: toggleTheme, children: theme === "dark" ? "Light Mode" : "Dark Mode" }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { className: "ghost-btn", type: "button", onClick: openLanding, children: "Landing" }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+              "button",
+              {
+                className: "ghost-btn",
+                type: "button",
+                onClick: () => loadDashboard().catch(
+                  (error) => setNotice({ tone: "error", text: `${error.message}. Unable to refresh right now.` })
+                ),
+                children: "Refresh"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: `status-pill ${bootState === "ready" ? "good" : "warn"}`, children: bootState === "ready" ? "Online" : "Preview" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-card sidebar-highlight", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "sidebar-label", children: "Research Focus" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: "Hybrid quantum vs classical comparison for object detection workflows" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "The UI is organized around model training, measurable benchmarking, and presentation-ready inference results." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("nav", { className: "side-nav", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("nav", { className: "dashboard-nav", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
           "button",
           {
-            className: `side-nav-item ${activeView === item.id ? "active" : ""}`,
+            className: `dashboard-nav-item ${activeView === item.id ? "active" : ""}`,
             onClick: () => setActiveView(item.id),
             type: "button",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "nav-badge", children: item.short }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "nav-text", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: item.label }),
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("small", { children: item.description })
-              ] })
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: item.short }),
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("strong", { children: item.label })
             ]
           },
           item.id
-        )) }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-metric-grid", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Saved ROI Models" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: dashboard.available_models?.length || 0 })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Detector Runs" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: dashboard.inventory?.detector_weights?.length || 0 })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Best Classical" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: classicalSummary ? formatPercent3(classicalSummary.best_accuracy) : "N/A" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "Best Quantum" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: quantumSummary ? formatPercent3(quantumSummary.best_accuracy) : "N/A" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "sidebar-label", children: "Recommended Stack" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { children: `${recommendation.detector_backend || "pending"} + ${recommendation.classifier_name} + ${recommendation.ocr_backend}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: recommendation.mode === "classifier_only" ? "ROI-only upload mode is available now. Add detector weights for full-scene operation." : recommendation.ready ? "Full pipeline inference is ready with benchmark-guided model selection." : "Train models or add artifacts to unlock inference." }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: `Benchmark report: ${benchmarkGeneratedAt}` })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "sidebar-card muted", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "sidebar-label", children: "Supported Classes" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "stacked-chips", children: [
-            (dashboard.supported_classes || []).map((item) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "chip", children: item }, item)),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "chip ghost", children: "others = unidentified" })
-          ] })
-        ] })
+        )) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("main", { className: "workspace", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("header", { className: "topbar", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "topbar-copy", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "eyebrow", children: "QML Object Detection Research and Development" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { children: activeNav.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: activeNav.description })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "topbar-status", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: `status-pill ${benchmark.has_report ? "good" : "warn"}`, children: benchmark.has_report ? "Benchmark Ready" : "Benchmark Pending" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: `status-pill ${trainingStatus.training ? "warn" : "good"}`, children: trainingStatus.training ? "Training Running" : "System Idle" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { className: "ghost-btn", type: "button", onClick: () => loadDashboard(), children: "Refresh Data" })
-          ] })
-        ] }),
-        notice ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `notice ${notice.tone}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: notice.text }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: () => setNotice(null), children: "Dismiss" })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("main", { className: "workspace dashboard-workspace", children: [
+        notice ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: `notice ${notice.tone}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: notice.text }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", onClick: () => setNotice(null), children: "Dismiss" })
         ] }) : null,
-        activeView === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        activeView === "overview" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           OverviewView,
           {
             dashboard,
             recommendation,
             benchmark,
             projectBrief: dashboard.project_brief,
+            flowSteps: dashboard.flow_steps || [],
             onJump: setActiveView
           }
         ) : null,
-        activeView === "workflow" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        activeView === "workflow" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           WorkflowView,
           {
             flowSteps: dashboard.flow_steps || [],
@@ -23445,7 +23951,7 @@
             setActiveStep
           }
         ) : null,
-        activeView === "training" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        activeView === "training" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           TrainingView,
           {
             detectorForm,
@@ -23467,8 +23973,8 @@
             onBuildBenchmark: () => postJson("/api/benchmark/generate", {}, "benchmark")
           }
         ) : null,
-        activeView === "benchmarks" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(BenchmarksView, { benchmark, recommendation, projectBrief: dashboard.project_brief }) : null,
-        activeView === "inference" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        activeView === "benchmarks" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(BenchmarksView, { benchmark, recommendation, projectBrief: dashboard.project_brief }) : null,
+        activeView === "inference" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           InferenceView,
           {
             recommendation,
@@ -23483,7 +23989,7 @@
             trainingRunning: trainingStatus.training
           }
         ) : null,
-        activeView === "future" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+        activeView === "future" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
           FutureLabView,
           {
             projectBrief: dashboard.project_brief,
@@ -23495,26 +24001,52 @@
       ] })
     ] });
   }
-  var import_react12, import_jsx_runtime12, NAV_ITEMS;
+  var import_react14, import_jsx_runtime14, NAV_ITEMS, FALLBACK_FLOW_STEPS, FALLBACK_PROJECT_BRIEF;
   var init_App = __esm({
     "frontend/src/App.jsx"() {
-      import_react12 = __toESM(require_react());
+      import_react14 = __toESM(require_react());
       init_api();
+      init_LandingView();
       init_OverviewView();
       init_WorkflowView();
       init_TrainingView();
       init_BenchmarksView();
       init_InferenceView();
       init_FutureLabView();
-      import_jsx_runtime12 = __toESM(require_jsx_runtime());
+      import_jsx_runtime14 = __toESM(require_jsx_runtime());
       NAV_ITEMS = [
-        { id: "overview", label: "Overview", short: "01", description: "Research dashboard and executive snapshot" },
-        { id: "workflow", label: "Workflow", short: "02", description: "Step-by-step operating flow" },
-        { id: "training", label: "Training", short: "03", description: "Detector and ROI model training control" },
-        { id: "benchmarks", label: "Benchmarks", short: "04", description: "Classical, quantum, and hybrid comparison" },
-        { id: "inference", label: "Inference Lab", short: "05", description: "Upload, detect, classify, and extract text" },
-        { id: "future", label: "Research Brief", short: "06", description: "Presentation-ready project notes" }
+        { id: "overview", label: "Command Center", short: "01", description: "Visual KPI board, architecture, and operating pulse" },
+        { id: "workflow", label: "Pipeline Map", short: "02", description: "Lifecycle stages from dataset to inference output" },
+        { id: "training", label: "Training Ops", short: "03", description: "Detector jobs, ROI experiments, and artifact inventory" },
+        { id: "benchmarks", label: "Benchmarks", short: "04", description: "Classical versus quantum comparison workspace" },
+        { id: "inference", label: "Inference Lab", short: "05", description: "Upload analysis, OCR review, and runtime traces" },
+        { id: "future", label: "Strategy", short: "06", description: "Manager-ready framing, notes, and model narrative" }
       ];
+      FALLBACK_FLOW_STEPS = [
+        { title: "1. Prepare ROI Dataset", text: "Curate object crops for the supported packaging classes." },
+        { title: "2. Train Comparison Models", text: "Benchmark classical and quantum-ready classifiers on the same ROI feature space." },
+        { title: "3. Build Benchmarks", text: "Generate the leaderboard that drives the recommended production stack." },
+        { title: "4. Run Inference", text: "Upload one image to validate detection, classification, OCR, and runtime behavior." },
+        { title: "5. Present Results", text: "Use charts, architecture, and saved outputs for review or demo." }
+      ];
+      FALLBACK_PROJECT_BRIEF = {
+        executive_summary: {
+          title: "Executive Summary",
+          points: [
+            "Hybrid quantum machine learning is evaluated alongside strong classical baselines inside one measurable workspace.",
+            "The dashboard is designed to surface the best tradeoff between accuracy, interpretability, and runtime cost.",
+            "Outputs are structured for demos, benchmark reviews, and presentation-ready reporting."
+          ]
+        },
+        decision_guidance: {
+          title: "Decision Guidance",
+          points: [
+            "Use the current benchmark leader for deployment decisions.",
+            "Use quantum results as an innovation track only when they bring measurable value.",
+            "Keep detector and OCR layers stable while classifier experiments continue."
+          ]
+        }
+      };
     }
   });
 
@@ -23522,10 +24054,10 @@
   var require_main = __commonJS({
     "frontend/src/main.jsx"() {
       var import_client = __toESM(require_client());
-      var import_react13 = __toESM(require_react());
+      var import_react15 = __toESM(require_react());
       init_App();
-      var import_jsx_runtime13 = __toESM(require_jsx_runtime());
-      (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime13.jsx)(App, {}));
+      var import_jsx_runtime15 = __toESM(require_jsx_runtime());
+      (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime15.jsx)(App, {}));
     }
   });
   require_main();

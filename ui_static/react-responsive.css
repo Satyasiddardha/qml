@@ -1,0 +1,91 @@
+@media (max-width: 1260px) {
+  .site-header,
+  .landing-header {
+    grid-template-columns: 1fr;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+  }
+
+  .page-banner,
+  .landing-hero-grid,
+  .overview-lead,
+  .landing-story-grid,
+  .landing-analysis-grid,
+  .card-grid.two,
+  .dashboard-grid-two,
+  .training-hero,
+  .control-grid,
+  .inference-result-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card-grid.three,
+  .dashboard-grid-three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-frame,
+  .landing-page {
+    padding: 18px;
+  }
+
+  .page-banner-meta,
+  .landing-stat-rail,
+  .metric-rail,
+  .dataset-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-stat-column,
+  .metric-rail-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+
+  .landing-stat-column:last-child,
+  .metric-rail-item:last-child {
+    border-bottom: 0;
+  }
+
+  .site-actions,
+  .landing-header-actions,
+  .hero-actions,
+  .landing-action-row,
+  .panel-title-row,
+  .benchmark-hero,
+  .benchmark-hero-meta {
+    align-items: flex-start;
+  }
+
+  .page-banner,
+  .landing-copy-block,
+  .landing-process-sheet,
+  .overview-lead,
+  .panel-card,
+  .section-frame,
+  .workflow-step,
+  .action-card {
+    padding: 18px;
+  }
+
+  .workflow-layout,
+  .timeline-item,
+  .workflow-step {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-index,
+  .timeline-index {
+    width: 36px;
+    height: 36px;
+  }
+}

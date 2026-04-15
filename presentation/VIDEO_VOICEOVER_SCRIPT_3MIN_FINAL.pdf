@@ -1,0 +1,181 @@
+%PDF-1.1
+1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
+3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj
+4 0 obj<</Length 3354>>stream
+BT /F1 10 Tf 40 760 Td
+(Quantum Machine Learning in Vision: From Hype to Measurable Results) Tj
+T*
+() Tj
+T*
+(Visual 1:) Tj
+T*
+(Daily retail and pharmacy scenes: bottles, chip packets, and medicine boxes moving through stores an) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Every day, products are scanned, verified, and tracked from images.) Tj
+T*
+(But real-world images are messy: glare, clutter, blur, and unreadable labels.) Tj
+T*
+(This is where intelligent vision systems become essential.) Tj
+T*
+() Tj
+T*
+(Visual 2:) Tj
+T*
+(Classical AI pipeline appears first. Then a glowing "Quantum Layer" is added at classification stage) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Most AI pipelines are fully classical.) Tj
+T*
+(This project asks a deeper question:) Tj
+T*
+(Where does Quantum Machine Learning actually help, and where does classical AI still win?) Tj
+T*
+() Tj
+T*
+(Visual 3:) Tj
+T*
+(Problem board with three classes: chip_packet, medicine_box, bottle.) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(The task is practical and strict:) Tj
+T*
+(Detect the object,) Tj
+T*
+(Classify the object,) Tj
+T*
+(Extract visible text.) Tj
+T*
+(A complete pipeline is required, not just a single model score.) Tj
+T*
+() Tj
+T*
+(Visual 4:) Tj
+T*
+(Architecture flow animation:) Tj
+T*
+(Input -> OpenCV Preprocessing -> YOLO Detection -> ROI Extraction -> Feature Encoding -> Classical/Q) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(The workflow begins with OpenCV preprocessing.) Tj
+T*
+(YOLO detects the object location.) Tj
+T*
+(ROI is extracted and converted into compact features.) Tj
+T*
+(Then both classical and quantum-ready models are evaluated under the same conditions.) Tj
+T*
+() Tj
+T*
+(Visual 5:) Tj
+T*
+(Quantum concept cards:) Tj
+T*
+(Angle Encoding and Amplitude Encoding shown with qubit/circuit graphics.) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Quantum representation is a key part of this research.) Tj
+T*
+(Angle encoding maps features to rotation angles on qubits.) Tj
+T*
+(Amplitude encoding embeds normalized features into quantum state amplitudes.) Tj
+T*
+(Encoding choice directly affects model behavior and results.) Tj
+T*
+() Tj
+T*
+(Visual 6:) Tj
+T*
+(Model family board:) Tj
+T*
+(Classical: SVM RBF, Logistic Regression, Random Forest, MLP.) Tj
+T*
+(Quantum-ready: QSVM ZZ, QSVM Pauli, VQC RealAmplitudes, VQC EfficientSU2.) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Strong classical baselines are benchmarked against multiple quantum-ready models.) Tj
+T*
+(This avoids biased comparison and keeps the research evidence-driven.) Tj
+T*
+(The goal is not to prove quantum by default, but to test it honestly.) Tj
+T*
+() Tj
+T*
+(Visual 7:) Tj
+T*
+(Quantum Vision Studio UI tabs highlighted:) Tj
+T*
+(OV, WF, TR, BM, IN, PB.) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Quantum Vision Studio unifies the full lifecycle:) Tj
+T*
+(dataset checks,) Tj
+T*
+(training,) Tj
+T*
+(benchmarking,) Tj
+T*
+(inference,) Tj
+T*
+(and project brief documentation.) Tj
+T*
+(This turns experimentation into a repeatable workflow.) Tj
+T*
+() Tj
+T*
+(Visual 8:) Tj
+T*
+(Training and benchmark dashboard:) Tj
+T*
+(Model leaderboard and recommendation card.) Tj
+T*
+() Tj
+T*
+(Speech:) Tj
+T*
+(Benchmarking shows a clear outcome.) Tj
+T*
+(Classical models currently provide the most reliable production baseline.) Tj
+T*
+(At the same time, selected quantum-kernel configurations reach competitive top accuracy.) Tj
+T*
+(That makes hybrid QML a credible innovation track.) Tj
+T*
+ET
+endstream endobj
+5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000275 00000 n 
+0000000000 00000 n 
+trailer<</Root 1 0 R/Size 6>>
+startxref
+3674
+%%EOF

@@ -1,0 +1,76 @@
+🎤 Hybrid Quantum Machine Learning for Object Detection and OCR
+
+Refined 3-Minute Presentation Video Script
+Total Duration: 3:00
+
+==================================================
+PART 1: INTRO AND CONTEXT (0:00 - 0:45) [45 sec]
+==================================================
+[0:00 - 0:20 | Quantum Opening]
+
+Visual:
+Start with quantum animation or visual, then transition into landing page hero.
+
+Speech:
+Quantum Machine Learning is opening new possibilities for solving complex pattern recognition problems.
+Instead of replacing classical AI, it can be integrated into existing systems to enhance performance where it matters most.
+
+In this project, I apply this idea to build a hybrid system that combines classical computer vision with quantum-enhanced classification.
+
+[0:20 - 0:45 | Project Context and Goal]
+
+Visual:
+Transition into Command Center architecture view. Keep the architecture centered.
+
+Speech:
+This project implements a complete hybrid Quantum Machine Learning pipeline for object detection and OCR.
+
+Quantum is specifically introduced at the classification stage, where feature separation becomes more complex and meaningful.
+
+So the key question explored here is:
+in a real end-to-end vision pipeline, where does quantum match or outperform classical models, and where does classical still lead?
+
+=========================================
+PART 2: DEMO AND PROJECT FLOW (0:45 - 2:45) [2 min]
+=========================================
+
+In this demo, we begin with the full pipeline architecture of the system.
+An input image enters the pipeline, the detection module localizes the object region, and that region is transformed into features.
+Those features are then evaluated through both classical and quantum-ready classification paths so they can be compared under the same conditions.
+After classification, OCR extracts the visible text, and the final output combines detection, prediction, and extracted information into one result.
+
+The workflow is organized into focused stages so the system can be understood step by step.
+Instead of treating the model as a black box, each stage makes it clear what data comes in, what processing is applied, and what output is produced.
+This makes the overall pipeline easier to validate, explain, and present.
+
+On the implementation side, the project includes dataset validation, object detection training, classification with multiple classical and quantum models, and automated benchmarking.
+Because every model is trained and evaluated under the same setup, the comparison stays fair, consistent, and reproducible.
+
+The benchmark results are strong.
+Classical models such as SVM, Logistic Regression, and MLP achieve around ninety-nine point five percent accuracy.
+At the same time, Quantum SVM with amplitude encoding reaches a similar level and outperforms the Random Forest baseline.
+This shows that quantum models are already competitive in structured classification tasks, even though classical models remain more efficient for deployment today.
+
+Finally, in the inference stage, the system processes a new image end to end.
+It detects the object, predicts the class, extracts visible text through OCR, and produces a final annotated result.
+So this project is not just a model comparison study.
+It is a complete working hybrid vision system.
+
+=========================================
+PART 3: CONCLUSION (2:45 - 3:00) [15 sec]
+=========================================
+[2:45 - 3:00 | Final Takeaway]
+
+Visual:
+Return to architecture or benchmark summary view.
+End on a stable closing frame.
+
+Speech:
+Final outcome:
+For deployment today, classical models remain the most efficient choice.
+
+However, quantum models demonstrate strong potential in handling complex feature spaces and challenging classification scenarios.
+
+In this project, quantum matched top accuracy and outperformed a classical baseline, showing that it can surpass classical approaches in specific conditions.
+
+So while classical leads current systems, quantum is the next step toward more advanced intelligent pipelines.

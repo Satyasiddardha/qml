@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { startTransition, useEffect, useRef, useState } from "react";
 import { fetchJson } from "./api.js";
+import LandingView from "./views/LandingView.jsx";
 import OverviewView from "./views/OverviewView.jsx";
 import WorkflowView from "./views/WorkflowView.jsx";
 import TrainingView from "./views/TrainingView.jsx";
@@ -8,29 +9,156 @@ import InferenceView from "./views/InferenceView.jsx";
 import FutureLabView from "./views/FutureLabView.jsx";
 
 const NAV_ITEMS = [
-  { id: "overview", label: "Overview", short: "01", description: "Research dashboard and executive snapshot" },
-  { id: "workflow", label: "Workflow", short: "02", description: "Step-by-step operating flow" },
-  { id: "training", label: "Training", short: "03", description: "Detector and ROI model training control" },
-  { id: "benchmarks", label: "Benchmarks", short: "04", description: "Classical, quantum, and hybrid comparison" },
-  { id: "inference", label: "Inference Lab", short: "05", description: "Upload, detect, classify, and extract text" },
-  { id: "future", label: "Research Brief", short: "06", description: "Presentation-ready project notes" },
+  { id: "overview", label: "Command Center", short: "01", description: "Visual KPI board, architecture, and operating pulse" },
+  { id: "workflow", label: "Pipeline Map", short: "02", description: "Lifecycle stages from dataset to inference output" },
+  { id: "training", label: "Training Ops", short: "03", description: "Detector jobs, ROI experiments, and artifact inventory" },
+  { id: "benchmarks", label: "Benchmarks", short: "04", description: "Classical versus quantum comparison workspace" },
+  { id: "inference", label: "Inference Lab", short: "05", description: "Upload analysis, OCR review, and runtime traces" },
+  { id: "future", label: "Strategy", short: "06", description: "Manager-ready framing, notes, and model narrative" },
 ];
 
-function formatPercent(value) {
-  return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(2)}%` : "N/A";
+const FALLBACK_FLOW_STEPS = [
+  { title: "1. Prepare ROI Dataset", text: "Curate object crops for the supported packaging classes." },
+  { title: "2. Train Comparison Models", text: "Benchmark classical and quantum-ready classifiers on the same ROI feature space." },
+  { title: "3. Build Benchmarks", text: "Generate the leaderboard that drives the recommended production stack." },
+  { title: "4. Run Inference", text: "Upload one image to validate detection, classification, OCR, and runtime behavior." },
+  { title: "5. Present Results", text: "Use charts, architecture, and saved outputs for review or demo." },
+];
+
+const FALLBACK_PROJECT_BRIEF = {
+  executive_summary: {
+    title: "Executive Summary",
+    points: [
+      "Hybrid quantum machine learning is evaluated alongside strong classical baselines inside one measurable workspace.",
+      "The dashboard is designed to surface the best tradeoff between accuracy, interpretability, and runtime cost.",
+      "Outputs are structured for demos, benchmark reviews, and presentation-ready reporting.",
+    ],
+  },
+  decision_guidance: {
+    title: "Decision Guidance",
+    points: [
+      "Use the current benchmark leader for deployment decisions.",
+      "Use quantum results as an innovation track only when they bring measurable value.",
+      "Keep detector and OCR layers stable while classifier experiments continue.",
+    ],
+  },
+};
+
+function createFallbackDashboard() {
+  return {
+    analysis: null,
+    dependency_status: [],
+    inventory: {
+      detector_weights: [],
+      classifier_artifacts: [],
+      benchmark_report: null,
+    },
+    recommendation: {
+      ready: false,
+      mode: "classifier_only",
+      source: "offline_preview",
+      detector_backend: null,
+      detector_weights: null,
+      classifier_artifact: null,
+      classifier_name: "Benchmark recommendation pending",
+      classifier_family: "unknown",
+      ocr_backend: "ensemble",
+      notes: [],
+    },
+    benchmark: {
+      overall: [],
+      detectors: [],
+      classifiers: [],
+      ocr: [],
+      family_summary: [],
+      charts: {
+        classifier_accuracy_pct: [],
+        classifier_macro_f1_pct: [],
+        classifier_train_time_s: [],
+        detector_map_pct: [],
+        family_avg_accuracy_pct: [],
+      },
+      notes: [],
+      generated_at: "",
+      has_report: false,
+    },
+    dataset_status: {
+      detector: { ready: false, message: "Connect the backend to inspect detector data." },
+      classifier: { ready: false, message: "Connect the backend to inspect ROI classifier data." },
+    },
+    supported_classes: ["chip_packet", "medicine_box", "bottle"],
+    available_models: [],
+    model_catalog: [],
+    training_status: {
+      training: false,
+      job_type: "",
+      title: "",
+      started_at: 0,
+      return_code: null,
+      active_item: "",
+      progress_current: 0,
+      progress_total: 0,
+      progress_status: "",
+      status_messages: [],
+    },
+    path_hints: {
+      detector_dataset_yaml: "",
+      detector_base_model: "yolov8n.pt",
+      detector_project: "runs",
+      detector_name: "qml_ocr_detector",
+      classifier_dataset_dir: "",
+      classifier_artifact_path: "artifacts/hybrid_qml_classifier.pkl",
+      classifier_summary_path: "artifacts/hybrid_qml_classifier.summary.json",
+      classifier_suite_artifacts_dir: "artifacts",
+    },
+    flow_steps: FALLBACK_FLOW_STEPS,
+    project_brief: FALLBACK_PROJECT_BRIEF,
+  };
 }
 
-function formatDateTime(value) {
-  if (!value) return "Not generated yet";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString();
+function normalizeDashboardPayload(payload) {
+  const fallback = createFallbackDashboard();
+  const next = payload || {};
+
+  return {
+    ...fallback,
+    ...next,
+    inventory: { ...fallback.inventory, ...(next.inventory || {}) },
+    recommendation: { ...fallback.recommendation, ...(next.recommendation || {}) },
+    benchmark: {
+      ...fallback.benchmark,
+      ...(next.benchmark || {}),
+      charts: {
+        ...fallback.benchmark.charts,
+        ...(next.benchmark?.charts || {}),
+      },
+    },
+    dataset_status: {
+      detector: { ...fallback.dataset_status.detector, ...(next.dataset_status?.detector || {}) },
+      classifier: { ...fallback.dataset_status.classifier, ...(next.dataset_status?.classifier || {}) },
+    },
+    training_status: { ...fallback.training_status, ...(next.training_status || {}) },
+    path_hints: { ...fallback.path_hints, ...(next.path_hints || {}) },
+    supported_classes: Array.isArray(next.supported_classes) ? next.supported_classes : fallback.supported_classes,
+    available_models: Array.isArray(next.available_models) ? next.available_models : fallback.available_models,
+    model_catalog: Array.isArray(next.model_catalog) ? next.model_catalog : fallback.model_catalog,
+    dependency_status: Array.isArray(next.dependency_status) ? next.dependency_status : fallback.dependency_status,
+    flow_steps: Array.isArray(next.flow_steps) && next.flow_steps.length ? next.flow_steps : fallback.flow_steps,
+    project_brief: next.project_brief || fallback.project_brief,
+  };
 }
 
 export default function App() {
-  const [dashboard, setDashboard] = useState(null);
+  const [dashboard, setDashboard] = useState(() => createFallbackDashboard());
   const [analysis, setAnalysis] = useState(null);
   const [activeView, setActiveView] = useState("overview");
+  const [showLanding, setShowLanding] = useState(true);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === "undefined") return "light";
+    const saved = window.localStorage.getItem("ui-theme");
+    return saved === "dark" ? "dark" : "light";
+  });
+  const [bootState, setBootState] = useState("loading");
   const [activeStep, setActiveStep] = useState(0);
   const [notice, setNotice] = useState(null);
   const [busyAction, setBusyAction] = useState("");
@@ -74,8 +202,10 @@ export default function App() {
   const previousTraining = useRef(false);
 
   async function loadDashboard() {
-    const data = await fetchJson("/api/dashboard");
+    const data = normalizeDashboardPayload(await fetchJson("/api/dashboard"));
     setDashboard(data);
+    setBootState("ready");
+
     if (data.path_hints) {
       setDetectorForm((current) => ({
         ...current,
@@ -107,17 +237,24 @@ export default function App() {
   }
 
   useEffect(() => {
-    loadDashboard().catch((error) => setNotice({ tone: "error", text: error.message }));
+    loadDashboard().catch((error) => {
+      setBootState("error");
+      setDashboard((current) => normalizeDashboardPayload(current));
+      setNotice({
+        tone: "error",
+        text: `${error.message}. Showing the redesigned interface in offline preview mode until the backend responds.`,
+      });
+    });
   }, []);
 
   useEffect(() => {
     const timer = window.setInterval(async () => {
       try {
         const status = await fetchJson("/api/status");
-        setDashboard((current) => {
-          if (!current) return current;
-          return { ...current, training_status: status };
-        });
+        setDashboard((current) => ({
+          ...current,
+          training_status: { ...(current.training_status || {}), ...status },
+        }));
         if (previousTraining.current && !status.training) {
           loadDashboard().catch(() => {});
         }
@@ -128,6 +265,35 @@ export default function App() {
     }, 2500);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  }, [activeView, showLanding]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.setAttribute("data-theme", theme);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("ui-theme", theme);
+    }
+  }, [theme]);
+
+  function openWorkspace(nextView = "overview") {
+    startTransition(() => {
+      setActiveView(nextView);
+      setShowLanding(false);
+    });
+  }
+
+  function openLanding() {
+    startTransition(() => {
+      setShowLanding(true);
+    });
+  }
+
+  function toggleTheme() {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  }
 
   async function postJson(url, payload, successTargetView) {
     setBusyAction(successTargetView);
@@ -164,7 +330,7 @@ export default function App() {
         body: formData,
       });
       setAnalysis(result.analysis);
-      setActiveView("inference");
+      openWorkspace("inference");
       setNotice({ tone: "success", text: "Pipeline analysis completed." });
     } catch (error) {
       setNotice({ tone: "error", text: error.message });
@@ -173,13 +339,17 @@ export default function App() {
     }
   }
 
-  if (!dashboard) {
+  if (bootState === "loading") {
     return (
       <div className="app-loading">
-        <div className="loading-orb" />
-        <div>
-          <p className="eyebrow">QML Vision Research Console</p>
-          <h1>Preparing the workspace</h1>
+        <div className="loading-galaxy">
+          <div className="loading-orb" />
+          <div className="loading-orb secondary" />
+        </div>
+        <div className="loading-copy">
+          <p className="eyebrow">Quantum Vision Studio</p>
+          <h1>Preparing the redesigned workspace</h1>
+          <p>Loading benchmarks, saved artifacts, and pipeline telemetry.</p>
         </div>
       </div>
     );
@@ -188,114 +358,78 @@ export default function App() {
   const trainingStatus = dashboard.training_status || { training: false, status_messages: [] };
   const recommendation = dashboard.recommendation || {};
   const benchmark = dashboard.benchmark || {};
-  const familySummary = benchmark.family_summary || [];
-  const classicalSummary = familySummary.find((item) => item.family === "classical");
-  const quantumSummary = familySummary.find((item) => item.family === "quantum");
   const activeNav = NAV_ITEMS.find((item) => item.id === activeView) || NAV_ITEMS[0];
-  const benchmarkGeneratedAt = formatDateTime(benchmark.generated_at);
+
+  if (showLanding) {
+    return (
+      <LandingView
+        dashboard={dashboard}
+        recommendation={recommendation}
+        benchmark={benchmark}
+        trainingStatus={trainingStatus}
+        backendState={bootState}
+        theme={theme}
+        notice={notice}
+        onDismissNotice={() => setNotice(null)}
+        onToggleTheme={toggleTheme}
+        onRefresh={() =>
+          loadDashboard().catch((error) =>
+            setNotice({ tone: "error", text: `${error.message}. The preview stays available while the backend reconnects.` }),
+          )
+        }
+        onEnterWorkspace={openWorkspace}
+      />
+    );
+  }
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand-block">
-          <div className="brand-mark">QV</div>
-          <div>
-            <p className="eyebrow">Research UI</p>
-            <h1>Quantum Vision Studio</h1>
-            <p className="brand-copy">QML object-detection, benchmarking, and OCR research workspace</p>
+    <div className="dashboard-shell">
+      <header className="dashboard-topbar compact">
+        <div className="dashboard-topbar-main compact">
+          <div className="dashboard-mini-brand">
+            <div className="brand-mark">QV</div>
+            <p>{activeNav.label}</p>
+          </div>
+          <div className="dashboard-actions compact">
+            <button className="ghost-btn" type="button" onClick={toggleTheme}>
+              {theme === "dark" ? "Light Mode" : "Dark Mode"}
+            </button>
+            <button className="ghost-btn" type="button" onClick={openLanding}>
+              Landing
+            </button>
+            <button
+              className="ghost-btn"
+              type="button"
+              onClick={() =>
+                loadDashboard().catch((error) =>
+                  setNotice({ tone: "error", text: `${error.message}. Unable to refresh right now.` }),
+                )
+              }
+            >
+              Refresh
+            </button>
+            <div className={`status-pill ${bootState === "ready" ? "good" : "warn"}`}>
+              {bootState === "ready" ? "Online" : "Preview"}
+            </div>
           </div>
         </div>
 
-        <div className="sidebar-card sidebar-highlight">
-          <span className="sidebar-label">Research Focus</span>
-          <strong>Hybrid quantum vs classical comparison for object detection workflows</strong>
-          <p>
-            The UI is organized around model training, measurable benchmarking, and presentation-ready inference
-            results.
-          </p>
-        </div>
-
-        <nav className="side-nav">
+        <nav className="dashboard-nav">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
-              className={`side-nav-item ${activeView === item.id ? "active" : ""}`}
+              className={`dashboard-nav-item ${activeView === item.id ? "active" : ""}`}
               onClick={() => setActiveView(item.id)}
               type="button"
             >
-              <span className="nav-badge">{item.short}</span>
-              <span className="nav-text">
-                <strong>{item.label}</strong>
-                <small>{item.description}</small>
-              </span>
+              <span>{item.short}</span>
+              <strong>{item.label}</strong>
             </button>
           ))}
         </nav>
+      </header>
 
-        <div className="sidebar-metric-grid">
-          <div className="sidebar-stat">
-            <span>Saved ROI Models</span>
-            <strong>{dashboard.available_models?.length || 0}</strong>
-          </div>
-          <div className="sidebar-stat">
-            <span>Detector Runs</span>
-            <strong>{dashboard.inventory?.detector_weights?.length || 0}</strong>
-          </div>
-          <div className="sidebar-stat">
-            <span>Best Classical</span>
-            <strong>{classicalSummary ? formatPercent(classicalSummary.best_accuracy) : "N/A"}</strong>
-          </div>
-          <div className="sidebar-stat">
-            <span>Best Quantum</span>
-            <strong>{quantumSummary ? formatPercent(quantumSummary.best_accuracy) : "N/A"}</strong>
-          </div>
-        </div>
-
-        <div className="sidebar-card">
-          <span className="sidebar-label">Recommended Stack</span>
-          <strong>{`${recommendation.detector_backend || "pending"} + ${recommendation.classifier_name} + ${recommendation.ocr_backend}`}</strong>
-          <p>
-            {recommendation.mode === "classifier_only"
-              ? "ROI-only upload mode is available now. Add detector weights for full-scene operation."
-              : recommendation.ready
-                ? "Full pipeline inference is ready with benchmark-guided model selection."
-                : "Train models or add artifacts to unlock inference."}
-          </p>
-          <p>{`Benchmark report: ${benchmarkGeneratedAt}`}</p>
-        </div>
-
-        <div className="sidebar-card muted">
-          <span className="sidebar-label">Supported Classes</span>
-          <div className="stacked-chips">
-            {(dashboard.supported_classes || []).map((item) => (
-              <span key={item} className="chip">
-                {item}
-              </span>
-            ))}
-            <span className="chip ghost">others = unidentified</span>
-          </div>
-        </div>
-      </aside>
-
-      <main className="workspace">
-        <header className="topbar">
-          <div className="topbar-copy">
-            <p className="eyebrow">QML Object Detection Research and Development</p>
-            <h2>{activeNav.label}</h2>
-            <p>{activeNav.description}</p>
-          </div>
-          <div className="topbar-status">
-            <div className={`status-pill ${benchmark.has_report ? "good" : "warn"}`}>
-              {benchmark.has_report ? "Benchmark Ready" : "Benchmark Pending"}
-            </div>
-            <div className={`status-pill ${trainingStatus.training ? "warn" : "good"}`}>
-              {trainingStatus.training ? "Training Running" : "System Idle"}
-            </div>
-            <button className="ghost-btn" type="button" onClick={() => loadDashboard()}>
-              Refresh Data
-            </button>
-          </div>
-        </header>
+      <main className="workspace dashboard-workspace">
 
         {notice ? (
           <div className={`notice ${notice.tone}`}>
@@ -312,6 +446,7 @@ export default function App() {
             recommendation={recommendation}
             benchmark={benchmark}
             projectBrief={dashboard.project_brief}
+            flowSteps={dashboard.flow_steps || []}
             onJump={setActiveView}
           />
         ) : null}

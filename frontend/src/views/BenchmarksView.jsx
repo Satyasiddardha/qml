@@ -34,11 +34,10 @@ export default function BenchmarksView({ benchmark, recommendation, projectBrief
     <div className="page-grid">
       <section className="panel-card benchmark-hero">
         <div>
-          <p className="eyebrow">Benchmark Control Board</p>
+          <p className="eyebrow">Benchmark Dashboard</p>
           <h3>{`${recommendation.detector_backend || "pending"} + ${recommendation.classifier_name} + ${recommendation.ocr_backend}`}</h3>
           <p>
-            The benchmark board compares every saved classifier model on the same ROI dataset and surfaces the current
-            best stack for the end-to-end pipeline.
+            Compare saved classifier models on the same ROI dataset and track the current best end-to-end pipeline.
           </p>
         </div>
         <div className="benchmark-hero-meta">

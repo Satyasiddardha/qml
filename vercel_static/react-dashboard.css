@@ -1,0 +1,236 @@
+.landing-hero-grid {
+  grid-template-columns: minmax(0, 1.1fr) 420px;
+  align-items: start;
+  padding: 22px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-intro h1 {
+  max-width: 820px;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 0.98;
+}
+
+.landing-intro > p:last-of-type,
+.overview-lead-copy > p:last-of-type {
+  margin-top: 16px;
+  max-width: 760px;
+  color: var(--muted-strong);
+  line-height: 1.8;
+}
+
+.landing-action-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.landing-signal-sheet,
+.overview-summary-sheet {
+  padding: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.landing-signal-sheet h2,
+.section-frame h2,
+.section-frame h3,
+.overview-summary-sheet strong {
+  letter-spacing: -0.03em;
+}
+
+.signal-sheet-table,
+.readiness-table,
+.landing-paragraph-stack,
+.process-rail,
+.schematic-list {
+  display: grid;
+  gap: 14px;
+}
+
+.signal-sheet-table {
+  margin-top: 18px;
+}
+
+.signal-sheet-row,
+.summary-sheet-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.signal-sheet-row:last-child,
+.summary-sheet-row:last-child {
+  border-bottom: 0;
+}
+
+.signal-sheet-row span,
+.summary-sheet-row span,
+.landing-stat-column span,
+.metric-rail-item span,
+.readiness-row span,
+.schematic-row strong,
+.process-step span {
+  color: var(--muted);
+}
+
+.signal-sheet-row strong,
+.summary-sheet-row strong {
+  text-align: right;
+  line-height: 1.5;
+}
+
+.landing-stat-rail,
+.metric-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 6px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-stat-column,
+.metric-rail-item {
+  padding: 6px 12px 6px 0;
+  border-right: 1px solid var(--line);
+}
+
+.landing-stat-column:last-child,
+.metric-rail-item:last-child {
+  border-right: 0;
+}
+
+.landing-stat-column strong,
+.metric-rail-item strong {
+  display: block;
+  margin: 10px 0 8px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.landing-copy-block,
+.landing-process-sheet,
+.overview-lead,
+.section-frame,
+.panel-card {
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.landing-copy-block,
+.landing-process-sheet,
+.overview-lead {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.landing-process-sheet,
+.overview-summary-sheet {
+  background: rgba(247, 243, 238, 0.72);
+}
+
+.process-rail {
+  margin-top: 16px;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.process-step span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.process-step strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.schematic-list {
+  margin-top: 18px;
+}
+
+.schematic-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.schematic-row:last-child {
+  border-bottom: 0;
+}
+
+.schematic-row strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.overview-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 440px;
+  gap: 26px;
+  align-items: start;
+}
+
+.overview-summary-sheet {
+  border-radius: var(--radius-md);
+}
+
+.readiness-table {
+  margin-top: 18px;
+}
+
+.readiness-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.readiness-row:last-child {
+  border-bottom: 0;
+}
+
+.readiness-row strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.readiness-row span {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.class-line {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.class-pill {
+  padding: 9px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.84rem;
+}

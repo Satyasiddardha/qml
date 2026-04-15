@@ -1,114 +1,162 @@
 import React from "react";
-import ActionCard from "../shared/ActionCard.jsx";
+import ArchitectureFlow from "../shared/ArchitectureFlow.jsx";
 import BarChartCard from "../shared/BarChartCard.jsx";
+import ProgressRing from "../shared/ProgressRing.jsx";
 import ScatterPlotCard from "../shared/ScatterPlotCard.jsx";
 
 function formatPercent(value) {
-  return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(2)}%` : "N/A";
+  return Number.isFinite(Number(value)) ? `${(Number(value) * 100).toFixed(1)}%` : "N/A";
+}
+
+function percentValue(value) {
+  return Number.isFinite(Number(value)) ? Number(value) * 100 : 0;
 }
 
 function bestByFamily(rows, family) {
   return (rows || []).find((item) => item.model_family === family) || null;
 }
 
-export default function OverviewView({ dashboard, recommendation, benchmark, projectBrief, onJump }) {
+export default function OverviewView({
+  dashboard,
+  recommendation,
+  benchmark,
+  projectBrief,
+  flowSteps,
+  onJump,
+}) {
   const classifiers = benchmark.classifiers || [];
   const detector = benchmark.detectors?.[0] || null;
   const bestClassical = bestByFamily(classifiers, "classical");
   const bestQuantum = bestByFamily(classifiers, "quantum");
-  const executiveSummary = projectBrief?.executive_summary?.points || [];
-  const problemStatement = projectBrief?.problem_statement?.points || [];
-  const quantumValue = projectBrief?.quantum_value?.points || [];
-  const quantumLimits = projectBrief?.quantum_limits?.points || [];
-  const overviewScatterItems = classifiers.map((item) => ({
+  const dependencyStatus = dashboard.dependency_status || [];
+  const availableDependencies = dependencyStatus.filter((item) => item.available).length;
+  const benchmarkNotes = (benchmark.notes || []).slice(0, 3);
+  const executiveSummary = (projectBrief?.executive_summary?.points || []).slice(0, 3);
+  const decisionGuidance = (projectBrief?.decision_guidance?.points || []).slice(0, 3);
+  const supportedClasses = dashboard.supported_classes || [];
+  const scatterItems = classifiers.map((item) => ({
     label: item.name,
     x: item.train_time_seconds,
     y: Number(item.accuracy || 0) * 100,
     family: item.model_family,
   }));
 
+  const commandStats = [
+    {
+      label: "Recommended Classifier",
+      value: recommendation.classifier_name || "Pending benchmark",
+      detail: recommendation.classifier_family || "No winning family yet",
+    },
+    {
+      label: "Best Classical",
+      value: bestClassical ? formatPercent(bestClassical.accuracy) : "N/A",
+      detail: bestClassical?.name || "No classical model ranked",
+    },
+    {
+      label: "Best Quantum",
+      value: bestQuantum ? formatPercent(bestQuantum.accuracy) : "N/A",
+      detail: bestQuantum?.name || "No quantum model ranked",
+    },
+    {
+      label: "Detector Score",
+      value: detector ? formatPercent(detector.accuracy) : "Pending",
+      detail: detector?.name || "Detector benchmark unavailable",
+    },
+  ];
+
   return (
-    <div className="page-grid">
-      <section className="hero-panel overview-hero">
-        <div className="hero-main">
-          <p className="eyebrow">Research Dashboard</p>
-          <h3>Hybrid quantum vs classical benchmarking for object detection and OCR pipelines</h3>
+    <div className="page-grid overview-page">
+      <section className="command-hero panel-card">
+        <div className="command-hero-copy">
+          <p className="eyebrow">Command Center</p>
+          <h3>Hybrid QML dashboard for object detection and OCR operations.</h3>
           <p>
-            This workspace is designed as a research control room for QML object-detection experiments. It combines
-            training, benchmarking, and inference into one presentation-ready interface so you can explain both the
-            technical pipeline and the research findings clearly.
+            Track model quality, runtime cost, and system readiness from one clean operations view.
           </p>
+
           <div className="hero-actions">
             <button className="primary-btn" type="button" onClick={() => onJump("benchmarks")}>
-              Review Benchmarks
+              Open Benchmarks
+            </button>
+            <button className="secondary-btn" type="button" onClick={() => onJump("training")}>
+              Manage Training
             </button>
             <button className="secondary-btn" type="button" onClick={() => onJump("inference")}>
-              Open Demo Output
+              Run Inference
             </button>
           </div>
-          <div className="hero-note-grid">
-            <div className="hero-note-card">
-              <span>Production Recommendation</span>
-              <strong>{recommendation.classifier_name}</strong>
-            </div>
-            <div className="hero-note-card">
-              <span>Research Best Quantum Entry</span>
-              <strong>{bestQuantum?.name || "Not available yet"}</strong>
-            </div>
-          </div>
         </div>
 
-        <div className="hero-side metric-stack">
-          <div className="metric-card accent">
-            <span>Benchmark Winner</span>
-            <strong>{recommendation.classifier_name}</strong>
-            <small>{`${recommendation.classifier_family || "unknown"} family`}</small>
+        <div className="command-hero-side">
+          <div className="command-side-card">
+            <span>Inference Mode</span>
+            <strong>{recommendation.mode === "classifier_only" ? "ROI-only pipeline" : "End-to-end pipeline"}</strong>
+            <p>{recommendation.ready ? "Inference is unlocked for demo use." : "More artifacts are required before a full demo."}</p>
           </div>
-          <div className="metric-card">
-            <span>Best Classical Accuracy</span>
-            <strong>{bestClassical ? formatPercent(bestClassical.accuracy) : "N/A"}</strong>
-            <small>{bestClassical?.name || "No model yet"}</small>
+          <div className="command-side-card">
+            <span>Benchmark Updated</span>
+            <strong>{benchmark.generated_at ? new Date(benchmark.generated_at).toLocaleString() : "Not generated yet"}</strong>
+            <p>{benchmark.has_report ? "Charts and rankings are loaded into the dashboard." : "Generate the benchmark pack to activate rankings."}</p>
           </div>
-          <div className="metric-card">
-            <span>Best Quantum Accuracy</span>
-            <strong>{bestQuantum ? formatPercent(bestQuantum.accuracy) : "N/A"}</strong>
-            <small>{bestQuantum?.name || "No model yet"}</small>
-          </div>
-          <div className="metric-card">
-            <span>Detector mAP50-95</span>
-            <strong>{detector ? formatPercent(detector.accuracy) : "N/A"}</strong>
-            <small>{detector?.name || "Detector pending"}</small>
+          <div className="command-chip-row">
+            {supportedClasses.map((item) => (
+              <span className="chip" key={item}>
+                {item}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="overview-kpi-grid">
-        <div className="kpi-panel">
-          <span>Total Saved ROI Models</span>
-          <strong>{dashboard.available_models?.length || 0}</strong>
-          <p>Reusable trained artifacts available for comparison and inference.</p>
-        </div>
-        <div className="kpi-panel">
-          <span>Benchmark Coverage</span>
-          <strong>{classifiers.length}</strong>
-          <p>Classifier entries currently included in the benchmark report.</p>
-        </div>
-        <div className="kpi-panel">
-          <span>Detector Artifacts</span>
-          <strong>{dashboard.inventory?.detector_weights?.length || 0}</strong>
-          <p>Saved detector weights available for full-scene object localization.</p>
-        </div>
-        <div className="kpi-panel">
-          <span>Inference Mode</span>
-          <strong>{recommendation.mode || "unavailable"}</strong>
-          <p>{recommendation.ready ? "Inference is enabled." : "Training or artifacts are still required."}</p>
-        </div>
+      <section className="dashboard-architecture-grid architecture-showcase">
+        <article className="panel-card architecture-panel architecture-panel-full">
+          <p className="eyebrow">Pipeline Architecture</p>
+          <h3>Hybrid object detection, classification, and OCR stack</h3>
+          <ArchitectureFlow recommendation={recommendation} supportedClasses={supportedClasses} />
+        </article>
       </section>
 
-      <section className="card-grid three">
+      <section className="command-stat-grid">
+        {commandStats.map((item) => (
+          <article className="command-stat-card" key={item.label}>
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="command-ring-grid">
+        <ProgressRing
+          label="Classical Lead"
+          value={percentValue(bestClassical?.accuracy)}
+          tone="classical"
+          detail={bestClassical?.name || "Awaiting classical benchmark leader"}
+        />
+        <ProgressRing
+          label="Quantum Lead"
+          value={percentValue(bestQuantum?.accuracy)}
+          tone="quantum"
+          detail={bestQuantum?.name || "Awaiting quantum benchmark leader"}
+        />
+        <ProgressRing
+          label="Detector Readiness"
+          value={detector ? percentValue(detector.accuracy) : 0}
+          tone={detector ? "neutral" : "classical"}
+          detail={detector?.name || "Detector score not available yet"}
+        />
+        <ProgressRing
+          label="Dependency Health"
+          value={dependencyStatus.length ? (availableDependencies / dependencyStatus.length) * 100 : 0}
+          tone={availableDependencies === dependencyStatus.length && dependencyStatus.length ? "quantum" : "neutral"}
+          detail={`${availableDependencies} of ${dependencyStatus.length || 0} dependencies available`}
+        />
+      </section>
+
+      <section className="signal-grid">
         <BarChartCard
-          title="Top Accuracy Snapshot"
-          subtitle="Best benchmark performers"
+          title="Classifier Accuracy"
+          subtitle="Top benchmark performers"
           items={benchmark?.charts?.classifier_accuracy_pct || []}
           suffix="%"
           limit={6}
@@ -123,103 +171,76 @@ export default function OverviewView({ dashboard, recommendation, benchmark, pro
           emptyText="Family comparison appears after benchmarking."
         />
         <BarChartCard
-          title="Detector Quality"
-          subtitle="Detection benchmark"
-          items={benchmark?.charts?.detector_map_pct || []}
-          suffix="%"
-          limit={4}
-          emptyText="Detector chart appears after detector training."
+          title="Training Time"
+          subtitle="Model runtime cost"
+          items={benchmark?.charts?.classifier_train_time_s || []}
+          suffix=" s"
+          limit={6}
+          emptyText="Training-time telemetry appears after model runs."
         />
       </section>
 
-      <section className="card-grid two">
+      <section className="dashboard-grid-two">
         <ScatterPlotCard
           title="Accuracy vs Training Time"
-          subtitle="Research tradeoff view"
-          items={overviewScatterItems}
+          subtitle="Tradeoff map"
+          items={scatterItems}
           emptyText="Train ROI models to populate the comparison scatter."
         />
-        <div className="panel-card insight-card">
-          <p className="eyebrow">Executive Research Notes</p>
-          <h3>How to explain the project in one minute</h3>
-          <div className="briefing-list">
-            {executiveSummary.map((point) => (
-              <p key={point}>{point}</p>
+
+        <article className="panel-card roadmap-card">
+          <p className="eyebrow">Decision Notes</p>
+          <h3>Key observations and next actions</h3>
+          <div className="roadmap-list">
+            {benchmarkNotes.map((item) => (
+              <div className="roadmap-item" key={item}>
+                <strong>Benchmark Note</strong>
+                <p>{item}</p>
+              </div>
+            ))}
+            {decisionGuidance.map((item) => (
+              <div className="roadmap-item" key={item}>
+                <strong>Decision Guidance</strong>
+                <p>{item}</p>
+              </div>
             ))}
           </div>
-        </div>
+        </article>
       </section>
 
-      <section className="card-grid three">
-        <ActionCard
-          title="Step 1"
-          subtitle="Train the experiment suite"
-          text="Build detector and ROI classifier artifacts, or reuse the saved models already in the workspace."
-          onClick={() => onJump("training")}
-        />
-        <ActionCard
-          title="Step 2"
-          subtitle="Read the benchmark board"
-          text="Compare classical, hybrid quantum, and variational approaches with graphs, rankings, and research notes."
-          onClick={() => onJump("benchmarks")}
-        />
-        <ActionCard
-          title="Step 3"
-          subtitle="Run the live demo"
-          text="Upload an image, render the final output, and review extracted text with per-model comparison tables."
-          onClick={() => onJump("inference")}
-        />
-      </section>
+      <section className="dashboard-grid-two">
+        <article className="panel-card">
+          <p className="eyebrow">Executive Framing</p>
+          <h3>How to present the current system state</h3>
+          <div className="briefing-list">
+            {executiveSummary.map((item) => (
+              <p key={item}>{item}</p>
+            ))}
+          </div>
+        </article>
 
-      <section className="card-grid two">
-        <div className="panel-card briefing-card">
-          <p className="eyebrow">Problem Context</p>
-          <h3>Why this research matters</h3>
-          <div className="briefing-list">
-            {problemStatement.map((point) => (
-              <p key={point}>{point}</p>
-            ))}
-          </div>
-        </div>
-        <div className="panel-card briefing-card">
-          <p className="eyebrow">Quantum Opportunity</p>
-          <h3>Where hybrid QML can add value</h3>
-          <div className="briefing-list">
-            {quantumValue.map((point) => (
-              <p key={point}>{point}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="card-grid two">
-        <div className="panel-card briefing-card muted-surface">
-          <p className="eyebrow">Current Limits</p>
-          <h3>What still constrains quantum use today</h3>
-          <div className="briefing-list">
-            {quantumLimits.map((point) => (
-              <p key={point}>{point}</p>
-            ))}
-          </div>
-        </div>
-        <div className="panel-card recommendation-panel">
-          <p className="eyebrow">Current Recommendation</p>
-          <h3>{recommendation.classifier_name}</h3>
-          <p>
-            The current recommended stack is selected from measured benchmark results, not from assumptions. That makes
-            the recommendation useful for both production decisions and research reporting.
-          </p>
-          <div className="detail-list">
+        <article className="panel-card">
+          <div className="section-frame-head">
             <div>
-              <span>Classifier Family</span>
-              <strong>{recommendation.classifier_family || "unknown"}</strong>
+              <p className="eyebrow">Workflow Sequence</p>
+              <h3>Operating path through the platform</h3>
             </div>
-            <div>
-              <span>Inference Status</span>
-              <strong>{recommendation.ready ? "Ready" : "Pending"}</strong>
-            </div>
+            <button className="ghost-btn" type="button" onClick={() => onJump("workflow")}>
+              Open Workflow
+            </button>
           </div>
-        </div>
+          <div className="story-step-list compact">
+            {flowSteps.map((step, index) => (
+              <div className="story-step" key={step.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <strong>{step.title.replace(/^\d+\.\s*/, "")}</strong>
+                  <p>{step.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </article>
       </section>
     </div>
   );

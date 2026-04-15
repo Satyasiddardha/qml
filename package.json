@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build:ui": "node build_ui.cjs",
+    "build:vercel": "npm run build:ui && node build_vercel_static.cjs",
+    "deploy:vercel": "npm run build:vercel && npx vercel deploy --prod --yes",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

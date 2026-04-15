@@ -1,0 +1,104 @@
+Hybrid Quantum Machine Learning for Object Detection and OCR
+Refined 3-Minute Presentation Video Script
+Total Duration: 3:00
+
+==================================================
+PART 1: INTRO AND CONTEXT (0:00 - 0:45) [45 sec]
+==================================================
+
+[0:00 - 0:20 | Opening Problem]
+Visual:
+Show real packaging examples first, then move into the landing page hero and quantum visual.
+Use product classes such as chip packet, medicine box, and bottle.
+
+Speech:
+Every day, product images need to be understood quickly and correctly.
+But real-world scenes are rarely clean.
+We have cluttered backgrounds, lighting variation, tilted objects, and text that is only partially visible.
+So the challenge is not just classification alone.
+It is to detect the object, identify it, and read useful text from the same image.
+
+[0:20 - 0:45 | Why This Project and Why Quantum]
+Visual:
+Transition from the landing page into the Command Center architecture view.
+Keep the architecture centered on screen.
+
+Speech:
+This project builds a complete hybrid Quantum Machine Learning pipeline for that problem.
+The idea is not to replace classical AI everywhere.
+Instead, quantum is introduced at the classification stage, where feature separation becomes harder and comparison is meaningful.
+So the project asks a practical question:
+in a real vision pipeline, where does quantum help, and where does classical still perform better?
+
+=========================================
+PART 2: DEMO AND PROJECT FLOW (0:45 - 2:45) [2 min]
+=========================================
+
+[0:45 - 1:10 | Architecture Overview]
+Visual:
+Stay on the full-width pipeline architecture section.
+Pan slowly from image intake to detection, feature encoding, classifier lanes, OCR, and final output.
+
+Speech:
+The system starts with image intake.
+If needed, the detector first localizes the object region.
+That region is then converted into features and sent through both classical and quantum-ready classification paths for fair evaluation.
+After classification, OCR extracts visible packaging text, and the final result combines detection, label prediction, and text output in one flow.
+
+[1:10 - 1:35 | Workflow Logic]
+Visual:
+Open the Pipeline Map.
+Keep the workflow navigator on the left and click two or three steps.
+On the right, show the selected step detail changing.
+
+Speech:
+To make the project easier to explain and validate, the workflow is broken into focused stages.
+Instead of repeating the whole sequence each time, the selected step view shows what enters that stage, what process is applied, what comes out, and why that step matters.
+This helps present the pipeline as an engineering system, not just a collection of models.
+
+[1:35 - 2:05 | What Was Implemented]
+Visual:
+Move through training and benchmark sections.
+Show saved artifacts, training area, and benchmark charts.
+
+Speech:
+We implemented dataset validation, detector training, classifier training, and automated benchmark generation.
+Multiple classical baselines and multiple quantum-ready models are trained under the same setup.
+That means the comparison is fair, repeatable, and backed by saved artifacts rather than one-time outputs.
+
+[2:05 - 2:25 | Benchmark Outcome]
+Visual:
+Hold on the benchmark charts and leaderboard.
+Keep the recommendation and top model comparison visible.
+
+Speech:
+The current results are very clear.
+Classical SVM, Logistic Regression, and MLP reach about ninety-nine point five percent accuracy.
+The best quantum configuration, QSVM with amplitude encoding, also reaches about ninety-nine point five percent and performs better than the Random Forest baseline.
+So quantum is already competitive in selected settings, but classical is still more efficient overall today.
+
+[2:25 - 2:45 | End-to-End Inference]
+Visual:
+Open the Inference Lab.
+Run one example image and show bounding box, predicted class, OCR text, and final annotated result.
+
+Speech:
+Most importantly, this is not only a benchmark study.
+The project runs end to end on a new image.
+It detects the object, predicts the class, extracts visible text, and returns one final annotated result.
+That is what turns the work from a model comparison into a usable hybrid vision pipeline.
+
+=========================================
+PART 3: CONCLUSION (2:45 - 3:00) [15 sec]
+=========================================
+
+[2:45 - 3:00 | Final Takeaway]
+Visual:
+Return to the architecture or benchmark summary view.
+End on a stable closing frame.
+
+Speech:
+Final outcome:
+for production today, the recommended choice is Classical SVM with OCR Ensemble.
+The best quantum model matches top accuracy and beats one classical baseline, but with higher training cost.
+So classical leads deployment now, while quantum remains the strongest next step for future optimization.

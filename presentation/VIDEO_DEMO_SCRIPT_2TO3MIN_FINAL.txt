@@ -1,0 +1,63 @@
+FINAL 2-3 MIN LIVE DEMO SCRIPT (CURRENT UI)
+Project: Hybrid Quantum-Enhanced Object Detection and OCR
+Target duration: 2:30 to 3:00
+
+[0:00 - 0:20 | Landing Page]
+Narration:
+This is the current Quantum Vision Studio landing page.
+It introduces the QML story first, then takes us directly into the dashboard workflow.
+Show:
+Landing hero, quantum animation, and Open Dashboard button.
+
+[0:20 - 0:35 | Enter Workspace]
+Narration:
+Now I enter the dashboard.
+You can see the updated compact top navigation with no sidebar.
+Show:
+Click Launch Workspace and highlight the top nav tabs.
+
+[0:35 - 0:55 | Command Center]
+Narration:
+Command Center provides the operational snapshot:
+the full pipeline architecture, key model metrics, and benchmark-driven decision notes.
+Show:
+Pipeline architecture first, then KPI cards and the main chart section.
+
+[0:55 - 1:20 | Pipeline Map]
+Narration:
+In Pipeline Map, the left panel selects the stage,
+and the right panel now explains only the selected stage.
+It shows what happens in that step through Input, Process, Output, Tooling, and Why It Matters.
+Show:
+Switch between two or three steps and show right-side changes.
+
+[1:20 - 1:50 | Training Ops]
+Narration:
+Training Ops verifies dataset readiness and controls detector and classifier experiments.
+This is where we run single-model training or suite benchmarking.
+Show:
+Detector dataset card, ROI dataset card, and trainer controls.
+
+[1:50 - 2:20 | Benchmarks]
+Narration:
+Benchmarks compares all saved models on the same test setup,
+making the recommendation evidence-driven.
+Show:
+Accuracy chart, training-time chart, and leaderboard table.
+
+[2:20 - 2:45 | Inference Lab]
+Narration:
+Inference Lab runs end-to-end analysis on a new image:
+detection, classification, OCR output, and timing.
+Show:
+Upload section and final output panel.
+
+[2:45 - 2:55 | Theme Toggle]
+Narration:
+The interface supports both dark mode and light mode from the top bar.
+Show:
+Toggle theme once.
+
+[2:55 - 3:00 | Close]
+Narration:
+This demonstrates a complete, benchmark-driven hybrid QML workflow from landing to inference.

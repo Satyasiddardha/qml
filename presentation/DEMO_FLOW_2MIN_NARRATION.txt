@@ -1,0 +1,23 @@
+2-Minute Demo Narration
+
+In this demo, we begin with the full pipeline architecture of the system.
+An input image enters the pipeline, the detection module localizes the object region, and that region is transformed into features.
+Those features are then evaluated through both classical and quantum-ready classification paths so they can be compared under the same conditions.
+After classification, OCR extracts the visible text, and the final output combines detection, prediction, and extracted information into one result.
+
+The workflow is organized into focused stages so the system can be understood step by step.
+Instead of treating the model as a black box, each stage makes it clear what data comes in, what processing is applied, and what output is produced.
+This makes the overall pipeline easier to validate, explain, and present.
+
+On the implementation side, the project includes dataset validation, object detection training, classification with multiple classical and quantum models, and automated benchmarking.
+Because every model is trained and evaluated under the same setup, the comparison stays fair, consistent, and reproducible.
+
+The benchmark results are strong.
+Classical models such as SVM, Logistic Regression, and MLP achieve around ninety-nine point five percent accuracy.
+At the same time, Quantum SVM with amplitude encoding reaches a similar level and outperforms the Random Forest baseline.
+This shows that quantum models are already competitive in structured classification tasks, even though classical models remain more efficient for deployment today.
+
+Finally, in the inference stage, the system processes a new image end to end.
+It detects the object, predicts the class, extracts visible text through OCR, and produces a final annotated result.
+So this project is not just a model comparison study.
+It is a complete working hybrid vision system.

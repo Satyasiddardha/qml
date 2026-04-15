@@ -182,6 +182,20 @@ app = Flask(
     template_folder=str(PROJECT_ROOT / "ui_templates"),
     static_folder=str(PROJECT_ROOT / "ui_static"),
 )
+
+
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+    if origin:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+    else:
+        response.headers["Access-Control-Allow-Origin"] = "*"
+
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
 app.config["SECRET_KEY"] = "hybrid-qml-ocr-ui"
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 _RUNTIME_CACHE: dict[tuple[str, ...], Any] = {}
